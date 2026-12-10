@@ -1,0 +1,50 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Proyecto
+
+Portfolio personal de Dasigo Szkamarda con estética retro / pixel-art / espacial. HTML, CSS y JavaScript vanilla: sin frameworks, sin `package.json`, sin build, sin linter y sin tests.
+
+La rama `refactor` parte de `e943e2d`, el último commit antes del intento de convertir el sitio en SPA. Ese intento sigue en `origin/SPA` y no se usa como base.
+
+## Cómo ejecutarlo
+
+Los scripts son módulos ES (`<script type="module">`), así que el sitio **debe servirse por HTTP**: abrir el HTML con `file://` no funciona. Levantar el sitio con la extensión **Live Server** de VS Code.
+
+## Arquitectura
+
+- **MPA de 4 páginas:** `index.html`, `about.html`, `work.html` y `contact.html`. Cada una repite el mismo `<head>`, header/nav y footer, así que un cambio en esas partes hay que hacerlo en los 4 archivos.
+- **Un JS de entrada por página:** `js/index.js`, `js/about.js`, `js/work.js` y `js/contact.js`. Cada uno importa funciones de los demás módulos de `js/` y las inicializa en `DOMContentLoaded`, pasándoles selectores CSS como argumentos.
+- **Delegación de eventos:** casi todos los módulos registran un listener en `document` y filtran con `e.target.matches(selector)`. Ojo: `slider.js` y `switch_project.js` consultan el DOM al cargar el módulo (a nivel top-level), no dentro de la función exportada.
+- **Estado visual por clases de utilidad:** `.none` oculta un elemento; `.is-active` / `.menu-is-active` lo muestran o activan.
+- **Rutas de assets:** se mezclan rutas relativas (`assets/...`, `./assets/...`), absolutas (`/assets/...`) y `../assets/...` dentro del JS. Las absolutas y las `../` se rompen si el sitio se publica en un subdirectorio (por ejemplo, GitHub Pages).
+- **Formulario de contacto:** `js/contact_form.js` lo envía por `fetch` a `formsubmit.co`. El botón de submit está fuera del `<form>`.
+- **Dependencias externas por CDN:** Google Fonts (Press Start 2P, VT323, Roboto) y `hamburgers.css` (animación del botón del menú móvil).
+
+## CSS
+
+- Todo está en un solo `styles.css`, organizado en secciones marcadas con comentarios: Custom Properties → Reset → Components → Utilities → Site Styles.
+- Es mobile-first, con un único breakpoint `@media (min-width:1024px)` al final del archivo.
+- Colores, fuentes y tamaños van como custom properties en `:root`: hay que reutilizarlas en lugar de escribir valores literales.
+- Nombres de clases estilo BEM adaptado: `bloque_elemento` (guion bajo simple) y `bloque--modificador`. Ejemplos: `.projects_preview`, `.hero--short`, `.workcard--reverse`.
+
+## Convenciones
+
+- En JS, `const d = document;` y las variables que guardan elementos del DOM llevan prefijo `$` (`$form`, `$inputs`).
+- Los comentarios del código están en español; el contenido visible del sitio, en inglés.
+- Commits en español siguiendo la sintaxis de "Conventional Commits" (Ejemplo: "feat(servidor.js): crea servidor http con routing a '/precios'").
+- Comentarios sencillos en español que expliquen cada bloque de código y/o función.
+
+## Restricciones técnicas
+
+- **Priorizar código vanilla:** resolver todo con HTML, CSS y JavaScript nativos. No agregar librerías, frameworks ni dependencias de terceros (npm o CDN). Si alguna parece realmente necesaria, consultarlo antes.
+  - Excepciones aprobadas: **Google Fonts** (se mantiene por CDN) y **formsubmit.co** para el formulario, hasta que se decida otra solución.
+  - `hamburgers.css` (CDN) está pendiente de reemplazo por CSS propio.
+- **Compatible con GitHub Pages:** el sitio debe ser 100% frontend y estático, sin backend, sin código de servidor y sin build. Como se publica en un subdirectorio (`usuario.github.io/repo/`), todas las rutas de assets, links y `import` deben ser **relativas** (`assets/...`, `./js/...`), nunca absolutas (`/assets/...`).
+
+## Forma de trabajo
+
+- El objetivo es doble: refactorizar y rediseñar el portfolio, y que el autor aprenda a usar Claude Code. Explicar el porqué de cada cambio y de cada comando.
+- Abordar **un error o mejora por vez**, con cambios pequeños y fáciles de revisar.
+- Actualizar el "CLAUDE.md" cuando las mejoras/cambios en el proyecto creen inconsistencias con lo escrito en este documento. 
