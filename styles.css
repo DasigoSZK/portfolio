@@ -159,6 +159,13 @@ a {
   margin-bottom: 1rem;
 }
 
+/* Página actual (menú móvil): subrayado fino del mismo color que el texto */
+.menu a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
 .menu a img {
   margin-bottom: -6%;
   margin-left: 0.25rem;
@@ -1202,6 +1209,13 @@ a {
   .menu-desktop_link img {
     width: 35px;
     margin-left: 0.25rem;
+  }
+
+  /* Página actual (menú escritorio): subraya solo el texto, no el ícono */
+  .menu-desktop_link[aria-current="page"] p {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
   }
 
   .menu-desktop_link:hover p,

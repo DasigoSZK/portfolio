@@ -14,7 +14,7 @@ Los scripts son módulos ES (`<script type="module">`), así que el sitio **debe
 
 ## Arquitectura
 
-- **MPA de 4 páginas:** `index.html`, `about.html`, `work.html` y `contact.html`. Cada una repite el mismo `<head>`, header/nav y footer, así que un cambio en esas partes hay que hacerlo en los 4 archivos.
+- **MPA de 4 páginas:** `index.html`, `about.html`, `work.html` y `contact.html`. Cada una repite el mismo `<head>`, header/nav y footer, así que un cambio en esas partes hay que hacerlo en los 4 archivos. En cada página, los links del header que apuntan a ella misma llevan `aria-current="page"`, que el CSS usa para subrayarlos.
 - **Un JS de entrada por página:** `js/index.js`, `js/about.js`, `js/work.js` y `js/contact.js`. Cada uno importa funciones de los demás módulos de `js/` y las inicializa en `DOMContentLoaded`, pasándoles selectores CSS como argumentos.
 - **Delegación de eventos:** casi todos los módulos registran un listener en `document` y filtran con `e.target.matches(selector)`. Ojo: `slider.js` y `switch_project.js` consultan el DOM al cargar el módulo (a nivel top-level), no dentro de la función exportada.
 - **Estado visual por clases de utilidad:** `.none` oculta un elemento; `.is-active` / `.menu-is-active` lo muestran o activan.
