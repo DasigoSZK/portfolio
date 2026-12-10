@@ -20,7 +20,7 @@ Los scripts son módulos ES (`<script type="module">`), así que el sitio **debe
 - **Estado visual por clases de utilidad:** `.none` oculta un elemento; `.is-active` / `.menu-is-active` lo muestran o activan.
 - **Rutas de assets:** se mezclan rutas relativas (`assets/...`, `./assets/...`), absolutas (`/assets/...`) y `../assets/...` dentro del JS. Las absolutas y las `../` se rompen si el sitio se publica en un subdirectorio (por ejemplo, GitHub Pages).
 - **Formulario de contacto:** `js/contact_form.js` lo envía por `fetch` a `formsubmit.co`. El botón de submit está fuera del `<form>`.
-- **Dependencias externas por CDN:** Google Fonts (Press Start 2P, VT323, Roboto) y `hamburgers.css` (animación del botón del menú móvil).
+- **Dependencias externas por CDN:** Google Fonts (Press Start 2P, VT323, Roboto). El botón del menú móvil (`.burger`) es CSS propio y su lógica vive en `js/burger_menu.js`.
 
 ## CSS
 
@@ -40,7 +40,6 @@ Los scripts son módulos ES (`<script type="module">`), así que el sitio **debe
 
 - **Priorizar código vanilla:** resolver todo con HTML, CSS y JavaScript nativos. No agregar librerías, frameworks ni dependencias de terceros (npm o CDN). Si alguna parece realmente necesaria, consultarlo antes.
   - Excepciones aprobadas: **Google Fonts** (se mantiene por CDN) y **formsubmit.co** para el formulario, hasta que se decida otra solución.
-  - `hamburgers.css` (CDN) está pendiente de reemplazo por CSS propio.
 - **Compatible con GitHub Pages:** el sitio debe ser 100% frontend y estático, sin backend, sin código de servidor y sin build. Como se publica en un subdirectorio (`usuario.github.io/repo/`), todas las rutas de assets, links y `import` deben ser **relativas** (`assets/...`, `./js/...`), nunca absolutas (`/assets/...`).
 
 ## Forma de trabajo
