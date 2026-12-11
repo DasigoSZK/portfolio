@@ -398,35 +398,42 @@ a {
   max-width: 500px;
 }
 
-.pane_buttons button {
+/* Botones del hero: se usa la clase (no la etiqueta) para que el mismo estilo
+   aplique tanto a <a> (index.html) como a <button> (resto de páginas) */
+.pane_buttons .hero-btn {
+  /* Centra el texto dentro del botón (un <a> no lo hace por defecto) */
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
   width: 40%;
   max-width: 170px;
   height: 35px;
+  font-family: var(--font-text);
   font-weight: bold;
   font-size: 120%;
   border-radius: 5px;
   cursor: pointer;
 }
 
-.pane_buttons button:first-of-type {
+.pane_buttons .hero-btn:first-of-type {
   background-color: rgba(0, 0, 0, 0.0);
   border: 2px solid var(--color-firstYellow);
   color: var(--color-firstYellow);
 }
 
-.pane_buttons button:first-of-type:active {
+.pane_buttons .hero-btn:first-of-type:active {
   background-color: var(--color-firstYellow);
   border: 2px solid var(--color-firstYellow);
   color: var(--text-black);
 }
 
-.pane_buttons button:last-of-type {
+.pane_buttons .hero-btn:last-of-type {
   background-color: var(--color-firstYellow);
   border: 2px solid var(--color-firstYellow);
   color: var(--text-black);
 }
 
-.pane_buttons button:last-of-type:active {
+.pane_buttons .hero-btn:last-of-type:active {
   background-color: rgba(0, 0, 0, 0.0);
   border: 2px solid var(--color-firstYellow);
   color: var(--color-firstYellow);
@@ -1266,13 +1273,13 @@ a {
     font-size: 1.8rem;
   }
 
-  .pane_buttons button:first-of-type:hover {
+  .pane_buttons .hero-btn:first-of-type:hover {
     background-color: var(--color-firstYellow);
     border: 2px solid var(--color-firstYellow);
     color: var(--text-black);
   }
 
-  .pane_buttons button:last-of-type:hover {
+  .pane_buttons .hero-btn:last-of-type:hover {
     background-color: rgba(0, 0, 0, 0.0);
     border: 2px solid var(--color-firstYellow);
     color: var(--color-firstYellow);
