@@ -25,6 +25,14 @@
   --font-hero: "Press Start 2P", "Roboto", "sans-serif";
   --font-text: "Roboto", "sans-serif";
   --font-text-special: "VT323", "Roboto", "sans-serif";
+  --font-terminal: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+  /*Terminal (hero corto)*/
+  --color-terminal-bg: rgba(20, 20, 20, 0.92);
+  --color-terminal-bar: #2b2b2b;
+  --color-terminal-text: #d4d4d4;
+  --color-terminal-red: #ff5f56;
+  --color-terminal-yellow: #ffbd2e;
+  --color-terminal-green: #27c93f;
   /*Extras*/
   --max-width: 1200px;
   --nav-size: 6rem;
@@ -874,6 +882,113 @@ a {
   bottom: -50%;
 }
 
+/* Panel estilo terminal (about, work, contact): reemplaza al panel del home.
+   Se usa ".hero .pane--terminal" para igualar la especificidad de ".hero .pane"
+   y poder sobrescribir su altura fija y alineación. */
+.hero .pane--terminal {
+  height: auto;
+  padding: 0;
+  /* stretch: la barra superior ocupa todo el ancho de la ventana */
+  align-items: stretch;
+  justify-content: flex-start;
+  background-color: var(--color-terminal-bg);
+  border: 1px solid var(--color-terminal-bar);
+  border-radius: 8px;
+  /* Recorta la barra para que respete las esquinas redondeadas */
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+/* Barra superior de la ventana (puntos + título) */
+.pane_bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background-color: var(--color-terminal-bar);
+}
+
+/* Los 3 "botones" de la ventana: cerrar, minimizar, maximizar */
+.pane_dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.pane_dot:nth-child(1) {
+  background-color: var(--color-terminal-red);
+}
+
+.pane_dot:nth-child(2) {
+  background-color: var(--color-terminal-yellow);
+}
+
+.pane_dot:nth-child(3) {
+  background-color: var(--color-terminal-green);
+}
+
+/* Título centrado en la barra, independiente de los puntos */
+.pane_title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-terminal);
+  font-size: 0.75rem;
+  color: var(--text-gray);
+  white-space: nowrap;
+}
+
+/* Contenido de la terminal */
+.pane_body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem 1.25rem 1.25rem;
+}
+
+/* Línea de comando: "> cd ~/pagina" (único texto en amarillo) */
+.pane_command {
+  margin: 0;
+  font-family: var(--font-terminal);
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: var(--color-firstYellow);
+}
+
+/* Cursor de consola que parpadea al final del comando */
+.pane_cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1em;
+  margin-left: 0.25em;
+  vertical-align: bottom;
+  background-color: var(--color-firstYellow);
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Frase de la página (es el h1, se reduce el tamaño global de h1) */
+.pane_subtitle {
+  margin: 0;
+  font-family: var(--font-terminal);
+  font-size: 1.1rem;
+  font-weight: normal;
+  color: var(--color-terminal-text);
+}
+
+/* Si el usuario prefiere menos movimiento, el cursor queda fijo */
+@media (prefers-reduced-motion: reduce) {
+  .pane_cursor {
+    animation: none;
+  }
+}
+
 /* ---- About INFO ---- */
 
 .about_info {
@@ -1291,12 +1406,23 @@ a {
     height: 20vh;
   }
 
+  /* Panel terminal: "stretch" pisa el "align-items: start" de ".hero .pane"
+     (definido arriba en este media query) para que la barra ocupe todo el ancho */
   .hero--short .pane {
-    align-items: center;
+    align-items: stretch;
+    max-width: 700px;
   }
 
-  .hero--short .pane {
-    max-width: 700px;
+  .pane_title {
+    font-size: 0.85rem;
+  }
+
+  .pane_command {
+    font-size: 1.35rem;
+  }
+
+  .pane_subtitle {
+    font-size: 1.35rem;
   }
 
   /* ---- Home-Projects ---- */
