@@ -22,7 +22,7 @@ Los scripts son módulos ES (`<script type="module">`), así que el sitio **debe
 - **Delegación de eventos:** casi todos los módulos registran un listener en `document` y filtran con `e.target.matches(selector)`. Ojo: `slider.js` y `switch_project.js` consultan el DOM al cargar el módulo (a nivel top-level), no dentro de la función exportada.
 - **Estado visual por clases de utilidad:** `.none` oculta un elemento; `.is-active` / `.menu-is-active` lo muestran o activan.
 - **Rutas de assets:** todas son relativas (`assets/...` o `./assets/...`). Ojo: las rutas escritas dentro del JS (`new Audio(...)`, `img.src`, `style.backgroundImage`) se resuelven desde la **página HTML**, no desde el archivo `.js`, así que nunca llevan `../`. Las de `styles.css` se resuelven desde el propio CSS, que está en la raíz.
-- **Formulario de contacto:** `js/contact_form.js` lo envía por `fetch` a `formsubmit.co`. El botón de submit está fuera del `<form>`.
+- **Formulario de contacto** (en `index.html` y `contact.html`, mismo HTML): `js/contact_form.js` lo valida con la API nativa del navegador (`novalidate` en el form, reglas en atributos `required`/`pattern`/`minlength`, y mensajes propios en el objeto `errorMessages`) y lo envía por `fetch` a `formsubmit.co`. El botón de submit está fuera del `<form>`, pero asociado con `form="contact-form"`, así que se escucha el evento `submit` del form. Los `pattern` se compilan con el flag `v`: dentro de `[...]`, el `-` va escapado (`\-`).
 - **Dependencias externas por CDN:** Google Fonts (JetBrains Mono, Roboto, VT323). El botón del menú móvil (`.burger`) es CSS propio y su lógica vive en `js/burger_menu.js`.
 
 ## CSS
