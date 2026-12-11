@@ -116,7 +116,7 @@ export function contactFormValidations() {
     $submit.disabled = true;
 
     try {
-      const res = await fetch("https://formsubmit.co/ajax/dasigoszka@gmail.com", {
+      const res = await fetch("https://formsubmit.co/ajax/6dc6c1fe40c722a5ff65b6cf7fed8538", {
         method: "POST",
         headers: { Accept: "application/json" },
         body: new FormData($form),
