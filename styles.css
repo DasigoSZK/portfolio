@@ -32,6 +32,9 @@
   --color-terminal-red: #ff5f56;
   --color-terminal-yellow: #ffbd2e;
   --color-terminal-green: #27c93f;
+  /*Formulario*/
+  --color-error: #ff5f56;
+  --color-input-border: #555;
   /*Extras*/
   --max-width: 1200px;
   --nav-size: 6rem;
@@ -392,9 +395,10 @@ a {
   margin-top: 0.5rem;
 }
 
-/* Botones del hero estilo comando ("./work", "./contact"):
-   borde fino amarillo, fondo transparente y fuente de terminal */
-.pane_buttons .hero-btn {
+/* Botones estilo comando ("./work", "./contact" del hero y "./send" del
+   formulario): borde fino amarillo, fondo transparente y fuente de terminal */
+.pane_buttons .hero-btn,
+.form_submit {
   /* Centra el texto dentro del botón (un <a> no lo hace por defecto) */
   display: inline-flex;
   justify-content: center;
@@ -411,7 +415,8 @@ a {
 }
 
 /* Al presionar (y al pasar el mouse en escritorio): se rellena de amarillo */
-.pane_buttons .hero-btn:active {
+.pane_buttons .hero-btn:active,
+.form_submit:active {
   background-color: var(--color-firstYellow);
   color: var(--text-black);
 }
@@ -593,87 +598,154 @@ a {
   border: 2px solid white;
   border-radius: 5px;
   margin-top: 5rem;
-  height: 70vh;
 }
 
 .contact_title {
   font-size: 3rem;
   color: var(--color-firstYellow);
   text-align: center;
-  height: 10%;
 }
 
+/* Formulario: columna de campos con altura automática (crece si aparecen errores) */
 .contact_form {
-  height: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
 }
 
 .form_background {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  height: 100%;
+  gap: 0.25rem;
   margin-top: 1.5rem;
   width: 100%;
   max-width: 800px;
 }
 
-.form_input {
+.form_input,
+.form_textarea {
   width: 100%;
-  height: 15%;
   display: flex;
   flex-direction: column;
 }
 
-.form_textarea {
-  height: 55%;
-  width: 100%;
-}
-
+/* Labels estilo prompt de terminal: "> Name*:" */
 .form_input label,
 .form_textarea label {
-  margin-left: 0.5rem;
+  margin-left: 0;
+  margin-bottom: 0.35rem;
+  font-family: var(--font-terminal);
   font-weight: bold;
-  font-size: 130%;
+  font-size: 1rem;
+  color: var(--color-terminal-text);
 }
 
+.form_input label::before,
+.form_textarea label::before {
+  content: "> ";
+  color: var(--color-firstYellow);
+}
+
+/* Campos: fondo de terminal, borde fino y fuente monoespaciada */
 .form_input input,
 .form_textarea textarea {
   width: 100%;
+  padding: 0.6rem 0.75rem;
   resize: none;
-  background-color: var(--color-input);
-  border: 2px solid white;
-  border-radius: 5px;
-  color: white;
+  font-family: var(--font-terminal);
+  font-size: 1rem;
+  color: var(--color-terminal-text);
+  background-color: var(--color-terminal-bg);
+  border: 1px solid var(--color-input-border);
+  border-radius: 4px;
+  transition: border-color 0.15s ease;
 }
 
 .form_input input::placeholder,
 .form_textarea textarea::placeholder {
   color: var(--color-inputPlaceholder);
-  font-size: 110%;
-}
-
-.form_input input {
-  height: 40px;
 }
 
 .form_textarea textarea {
-  height: 65%;
+  min-height: 160px;
+}
+
+/* Campo con foco: borde amarillo (sin el contorno azul por defecto) */
+.form_input input:focus,
+.form_textarea textarea:focus {
+  outline: none;
+  border-color: var(--color-firstYellow);
+}
+
+/* Campo inválido (aria-invalid lo pone el JS al validar): borde rojo */
+.form_input input[aria-invalid="true"],
+.form_textarea textarea[aria-invalid="true"] {
+  border-color: var(--color-error);
+}
+
+/* Mensaje de error estilo consola: "error: Email is required".
+   El espacio del error queda siempre reservado (min-height) para que el
+   formulario no "salte"; se muestra u oculta con opacity. */
+.form_error {
+  display: block;
+  /* width 100%: evita que ".home *" (margin auto) lo centre en la columna */
+  width: 100%;
+  min-height: 1.4rem;
+  margin-top: 0.3rem;
+  font-family: var(--font-terminal);
+  font-size: 0.8rem;
+  color: var(--color-error);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.form_error::before {
+  content: "error: ";
+  font-weight: bold;
+}
+
+.form_error.is-active {
+  opacity: 1;
+}
+
+/* Al intentar enviar con errores, los campos inválidos parpadean en rojo */
+.form-incomplete {
+  animation: red-border 1s ease-out;
+}
+
+@keyframes red-border {
+
+  0%,
+  50%,
+  100% {
+    border-color: var(--color-error);
+  }
+
+  25%,
+  75% {
+    border-color: var(--color-input-border);
+  }
 }
 
 .contact_send {
-  margin-bottom: -4rem;
   width: 100%;
   max-width: 600px;
+  margin-top: 1rem;
 }
 
+/* Botón "./send": comparte el estilo de los botones del hero (ver Home-Hero);
+   aquí solo se centra y se agranda un poco por ser la acción principal */
 .form_submit {
+  display: block;
   margin-left: auto;
   margin-right: auto;
-  display: block;
-  cursor: pointer;
+  padding: 0.6rem 2rem;
+}
+
+/* Durante el envío: semitransparente y sin efecto hover */
+.form_submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+  pointer-events: none;
 }
 
 .contact_loader {
@@ -685,86 +757,31 @@ a {
   display: block;
 }
 
+/* Resultado del envío, como salida de terminal */
 .contact_response {
-  background-color: rgba(0, 0, 0, 0.9);
   margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  background-color: var(--color-terminal-bg);
+  border: 1px solid var(--color-input-border);
+  border-radius: 4px;
 }
 
 .contact_response h3 {
-  font-size: 1.5rem;
-  font-family: var(--font-text-special);
+  font-family: var(--font-terminal);
+  font-size: 1rem;
+  font-weight: normal;
+  color: var(--color-terminal-text);
   text-align: center;
-  text-shadow: 2px 0px 0px var(--color-secondPurple),
-    0px 2px 0px var(--color-secondPurple),
-    -2px 0px 0px var(--color-secondPurple),
-    0px -2px 0px var(--color-secondPurple);
+}
+
+.contact_response h3:first-child {
+  font-weight: bold;
+  color: var(--color-firstYellow);
 }
 
 .contact_response.is-active {
   display: block;
 }
-
-.form_error {
-  margin-top: -0.10rem;
-  font-size: 80%;
-  text-align: center;
-  background-color: #B22222;
-  color: #fff;
-  transition: all 300ms ease;
-  height: 50px;
-  border-radius: 0 0 5px 5px;
-  padding-top: 0.5rem;
-  width: 100%;
-}
-
-.form_error.is-active {
-  display: block;
-  animation: show-message 1s 1 normal 0s ease-out both;
-}
-
-@keyframes show-message {
-
-  0% {
-    visibility: hidden;
-    opacity: 0;
-  }
-
-  100% {
-    visibility: visible;
-    opacity: 1;
-  }
-}
-
-.form-incomplete {
-  animation: red-border 1s 1 normal 0s ease-out both;
-}
-
-@keyframes red-border {
-
-  0% {
-    border: 2px solid red;
-  }
-
-  25% {
-    border: 2px solid white;
-  }
-
-  50% {
-    border: 2px solid red;
-  }
-
-  75% {
-    border: 2px solid white;
-  }
-
-  100% {
-    border: 2px solid red;
-  }
-}
-
-
-
-
 
 /* -------- HOME -------- */
 
@@ -1103,7 +1120,8 @@ a {
 .contact_antenna {
   width: 200px;
   position: absolute;
-  top: -22%;
+  /* Distancia fija (no %) para que no dependa de la altura del formulario */
+  top: -130px;
   left: 50%;
   transform: translateX(-40%);
   z-index: 930;
@@ -1344,8 +1362,9 @@ a {
     align-items: start;
   }
 
-  /* Botones del hero: se rellenan de amarillo al pasar el mouse */
-  .pane_buttons .hero-btn:hover {
+  /* Botones estilo comando: se rellenan de amarillo al pasar el mouse */
+  .pane_buttons .hero-btn:hover,
+  .form_submit:hover {
     background-color: var(--color-firstYellow);
     color: var(--text-black);
   }

@@ -37,8 +37,7 @@ export function contactFormValidations() {
   $fields.forEach($field => {
     const $error = d.createElement("span");
     $error.id = `${$field.name}-error`;
-    // ".none" lo oculta hasta que ".is-active" lo muestre (ver styles.css)
-    $error.classList.add("form_error", "none");
+    $error.classList.add("form_error");
     $error.setAttribute("aria-live", "polite");
     $field.insertAdjacentElement("afterend", $error);
     $field.setAttribute("aria-describedby", $error.id);
