@@ -27,9 +27,10 @@ export function contactFormValidations() {
   const $form = d.querySelector(".contact_form");
   if (!$form) return;
 
-  const $fields = $form.querySelectorAll("input[name], textarea[name]");
+  const $fields = $form.querySelectorAll(".form_input input, .form_textarea textarea");
   const $loader = d.querySelector(".contact_loader");
   const $response = d.querySelector(".contact_response");
+  const $submit = d.querySelector(".form_submit");
 
   // Crea un <span> de error debajo de cada campo y lo vincula al campo
   // con aria-describedby, para que los lectores de pantalla lo anuncien
@@ -68,7 +69,7 @@ export function contactFormValidations() {
 
   // Al salir de un campo, se valida
   $form.addEventListener("focusout", e => {
-    if (e.target.matches("input[name], textarea[name]")) validateField(e.target);
+    if (e.target.matches(".form_input input, .form_textarea textarea")) validateField(e.target);
   });
 
   // Mientras se escribe, solo se re-valida si el campo ya tenía un error,
@@ -96,39 +97,50 @@ export function contactFormValidations() {
     sendForm();
   });
 
+  // Muestra el mensaje de resultado del envío durante unos segundos
+  function showResponse(title, text) {
+    const $title = d.createElement("h3");
+    const $text = d.createElement("h3");
+    $title.textContent = title;
+    $text.textContent = text;
+    $response.replaceChildren($title, $text);
+    $response.classList.add("is-active");
+    setTimeout(() => $response.classList.remove("is-active"), 4000);
+  }
+
   // Envía el formulario a formsubmit.co
-  function sendForm() {
+  async function sendForm() {
 
+    // Muestra el loader y deshabilita el botón para evitar envíos duplicados
     $loader.classList.add("is-active");
+    $submit.disabled = true;
 
-    fetch("https://formsubmit.co/ajax/marioyxyluigi@gmail.com", {
-      method: "POST",
-      body: new FormData($form)
-    })
-      .then(res => res.ok ? res.json() : Promise.reject(res))
-      .then(json => {
-        console.log(json)
-        $loader.classList.remove("is-active");
-        $response.innerHTML = `
-        <h3>¡Email sent!</h3>
-        <h3>👾I'll contact you soon👾</h3>
-        `;
-        $response.classList.add("is-active");
-      })
-      .catch(err => {
-        console.log(err);
-        $loader.classList.remove("is-active");
-        $response.innerHTML = `
-        <h3>🤖Ocurrió un error🤖</h3>
-        <h3>Vuelve a intentarlo mas tarde...</h3>
-        `;;
-        $response.classList.add("is-active");
-      })
-      .finally(() => {
-        setTimeout(() => {
-          $response.classList.remove("is-active");
-        }, 3000)
-        $form.reset();
-      })
+    try {
+      const res = await fetch("https://formsubmit.co/ajax/dasigoszka@gmail.com", {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: new FormData($form),
+      });
+      const json = await res.json();
+
+      // formsubmit responde 200 aunque el envío falle (por ejemplo, si el correo
+      // todavía no fue activado): hay que revisar también "success"
+      if (!res.ok || String(json.success) !== "true") {
+        throw new Error(json.message || `HTTP ${res.status}`);
+      }
+
+      // Solo se limpia el formulario si el mensaje se envió correctamente
+      $form.reset();
+      showResponse("Message sent!", "I'll get back to you soon 👾");
+
+    } catch (err) {
+      // Si falla, se conservan los datos escritos para poder reintentar
+      console.error("Contact form error:", err);
+      showResponse("Something went wrong", "Please try again later 🤖");
+
+    } finally {
+      $loader.classList.remove("is-active");
+      $submit.disabled = false;
+    }
   }
 }

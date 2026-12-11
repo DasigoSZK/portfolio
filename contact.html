@@ -94,6 +94,12 @@
 
           <form class="contact_form" id="contact-form" novalidate>
 
+            <!-- Configuración de formsubmit.co (campos ocultos) -->
+            <input type="hidden" name="_subject" value="New message from your portfolio">
+            <input type="hidden" name="_template" value="table">
+            <!-- Honeypot anti-spam: invisible para personas; si un bot lo completa, formsubmit descarta el envío -->
+            <input type="text" name="_honey" class="none" tabindex="-1" autocomplete="off" aria-hidden="true">
+
 
             <div class="form_background relative">
 
