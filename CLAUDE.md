@@ -21,7 +21,7 @@ Los scripts son módulos ES (`<script type="module">`), así que el sitio **debe
 - **Un JS de entrada por página:** `js/index.js`, `js/about.js`, `js/work.js` y `js/contact.js`. Cada uno importa funciones de los demás módulos de `js/` y las inicializa en `DOMContentLoaded`, pasándoles selectores CSS como argumentos.
 - **Delegación de eventos:** casi todos los módulos registran un listener en `document` y filtran con `e.target.matches(selector)`. Ojo: `slider.js` y `switch_project.js` consultan el DOM al cargar el módulo (a nivel top-level), no dentro de la función exportada.
 - **Estado visual por clases de utilidad:** `.none` oculta un elemento; `.is-active` / `.menu-is-active` lo muestran o activan.
-- **Rutas de assets:** se mezclan rutas relativas (`assets/...`, `./assets/...`), absolutas (`/assets/...`) y `../assets/...` dentro del JS. Las absolutas y las `../` se rompen si el sitio se publica en un subdirectorio (por ejemplo, GitHub Pages).
+- **Rutas de assets:** todas son relativas (`assets/...` o `./assets/...`). Ojo: las rutas escritas dentro del JS (`new Audio(...)`, `img.src`, `style.backgroundImage`) se resuelven desde la **página HTML**, no desde el archivo `.js`, así que nunca llevan `../`. Las de `styles.css` se resuelven desde el propio CSS, que está en la raíz.
 - **Formulario de contacto:** `js/contact_form.js` lo envía por `fetch` a `formsubmit.co`. El botón de submit está fuera del `<form>`.
 - **Dependencias externas por CDN:** Google Fonts (JetBrains Mono, Roboto, VT323). El botón del menú móvil (`.burger`) es CSS propio y su lógica vive en `js/burger_menu.js`.
 

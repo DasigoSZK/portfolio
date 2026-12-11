@@ -12,7 +12,7 @@ export function switchProject() {
 
     //Sonido solo en escritorio
     if (window.innerWidth > 1024) {
-      let openSound = new Audio("../assets/sounds/openFolder.flac");
+      let openSound = new Audio("./assets/sounds/openFolder.flac");
       openSound.volume = 0.5;
       openSound.play();
     }
