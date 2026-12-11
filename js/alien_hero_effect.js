@@ -18,7 +18,7 @@ export function alienEffect(human, background) {
       alienSound.pause();
       alienSound.currentTime = 0;
 
-      $humanIMG.src = "./assets/hero/dasigoAlienForm.png";
+      $humanIMG.src = "./assets/hero/dasigo_alien_pixelart.png";
       $backgroundIMG.style.backgroundImage = `
       linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
       url(./assets/hero/heroBackgroundAlien.gif)
@@ -32,7 +32,7 @@ export function alienEffect(human, background) {
       alienSound.pause();
       alienSound.currentTime = 0;
 
-      $humanIMG.src = "./assets/hero/dasigoanime.png";
+      $humanIMG.src = "./assets/hero/dasigo_pixelart.png";
       $backgroundIMG.style.backgroundImage = `
       linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
       url(./assets/hero/heroBackground.gif)
