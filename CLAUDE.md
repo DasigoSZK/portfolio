@@ -15,13 +15,15 @@ Los scripts son módulos ES (`<script type="module">`), así que el sitio **debe
 ## Arquitectura
 
 - **MPA de 4 páginas:** `index.html`, `about.html`, `work.html` y `contact.html`. Cada una repite el mismo `<head>`, header/nav y footer, así que un cambio en esas partes hay que hacerlo en los 4 archivos. En cada página, los links del header que apuntan a ella misma llevan `aria-current="page"`, que el CSS usa para subrayarlos.
-- **Hero:** `index.html` usa el hero completo (`.hero`, con foto, efecto alien y botones que llevan a `#projects` y `#contact`). Las demás páginas usan `.hero--short` con un panel que simula una ventana de terminal (`.pane--terminal`): una barra decorativa (`.pane_bar`, con 3 puntos y un título) y un cuerpo (`.pane_body`) con el comando `> cd ~/pagina` y una frase en el `<h1>`, que cambia en cada página. Sus colores y su fuente son custom properties `--color-terminal-*` y `--font-terminal`.
+- **Hero:** en todas las páginas, el panel del hero simula una ventana de terminal (`.pane--terminal`): una barra decorativa (`.pane_bar`, con 3 puntos y un título) y un cuerpo (`.pane_body`). Sus colores y su fuente son custom properties `--color-terminal-*` y `--font-terminal`.
+  - `index.html` usa el hero completo (`.hero`, con foto y efecto alien). Su panel lleva además `.pane--home` (en escritorio se ubica a la izquierda) y muestra `> whoami`, el nombre (`.pane_name`, `<h1>`), un subtítulo y botones estilo comando (`.hero-btn`: `./work` y `./contact`, que llevan a `#projects` y `#contact`).
+  - Las demás páginas usan `.hero--short`, con el comando `> cd ~/pagina` y una frase en el `<h1>`, que cambia en cada página.
 - **Un JS de entrada por página:** `js/index.js`, `js/about.js`, `js/work.js` y `js/contact.js`. Cada uno importa funciones de los demás módulos de `js/` y las inicializa en `DOMContentLoaded`, pasándoles selectores CSS como argumentos.
 - **Delegación de eventos:** casi todos los módulos registran un listener en `document` y filtran con `e.target.matches(selector)`. Ojo: `slider.js` y `switch_project.js` consultan el DOM al cargar el módulo (a nivel top-level), no dentro de la función exportada.
 - **Estado visual por clases de utilidad:** `.none` oculta un elemento; `.is-active` / `.menu-is-active` lo muestran o activan.
 - **Rutas de assets:** se mezclan rutas relativas (`assets/...`, `./assets/...`), absolutas (`/assets/...`) y `../assets/...` dentro del JS. Las absolutas y las `../` se rompen si el sitio se publica en un subdirectorio (por ejemplo, GitHub Pages).
 - **Formulario de contacto:** `js/contact_form.js` lo envía por `fetch` a `formsubmit.co`. El botón de submit está fuera del `<form>`.
-- **Dependencias externas por CDN:** Google Fonts (Press Start 2P, VT323, Roboto, JetBrains Mono). El botón del menú móvil (`.burger`) es CSS propio y su lógica vive en `js/burger_menu.js`.
+- **Dependencias externas por CDN:** Google Fonts (JetBrains Mono, Roboto, VT323). El botón del menú móvil (`.burger`) es CSS propio y su lógica vive en `js/burger_menu.js`.
 
 ## CSS
 

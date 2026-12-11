@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Press+Start+2P&family=Roboto:wght@400;700&family=VT323&display=swap"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Roboto:wght@400;700&family=VT323&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <title>Web Developer Portfolio | Dasigo Szkamarda</title>
@@ -69,17 +69,20 @@
       <div class="hero_content">
         <img class="hero_img" src="./assets/hero/dasigoanime.png" alt="anime style photo of Dasigo Szkamarda developer">
 
-        <div class="pane">
-          <div class="pane_text">
-            <h3>Hi, my name is</h3>
-            <h1>Dasigo Szkamarda</h1>
-            <h3>Software Developer</h3>
+        <div class="pane pane--terminal pane--home">
+          <div class="pane_bar" aria-hidden="true">
+            <span class="pane_dot"></span><span class="pane_dot"></span><span class="pane_dot"></span>
+            <span class="pane_title">dasigo@portfolio: ~</span>
           </div>
-          <div class="pane_buttons">
-            <a class="hero-btn" href="#projects">Work</a>
-            <a class="hero-btn" href="#contact">Get in Touch</a>
+          <div class="pane_body">
+            <p class="pane_command"><span aria-hidden="true">&gt; </span>whoami<span class="pane_cursor" aria-hidden="true"></span></p>
+            <h1 class="pane_name">Dasigo Szkamarda</h1>
+            <p class="pane_subtitle">Software Developer · Argentina</p>
+            <div class="pane_buttons">
+              <a class="hero-btn" href="#projects">./work</a>
+              <a class="hero-btn" href="#contact">./contact</a>
+            </div>
           </div>
-
         </div>
       </div>
 

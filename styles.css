@@ -22,7 +22,6 @@
   --text-gray: #999999;
   --text-black: #000;
   --title-color: #f9d342;
-  --font-hero: "Press Start 2P", "Roboto", "sans-serif";
   --font-text: "Roboto", "sans-serif";
   --font-text-special: "VT323", "Roboto", "sans-serif";
   --font-terminal: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
@@ -375,76 +374,46 @@ a {
   z-index: 910;
 }
 
-.pane_text h3 {
-  text-align: center;
-  font-family: var(--font-hero);
-  color: var(--color-firstYellow);
-  font-size: 1.10rem;
-  text-shadow: 4px 0px 0px black,
-    0px 4px 0px black,
-    -4px 0px 0px black,
-    0px -4px 0px black;
+/* Nombre en el hero del home (h1): salida del comando "whoami" */
+.pane_name {
+  margin: 0;
+  font-family: var(--font-terminal);
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: var(--text-white);
 }
 
-.pane_text h1 {
-  font-family: var(--font-hero);
-  text-align: center;
-  color: var(--color-firstYellow);
-  font-size: 1.45rem;
-  line-height: 200%;
-  width: 100%;
-  text-shadow: 4px 0px 0px black,
-    0px 4px 0px black,
-    -4px 0px 0px black,
-    0px -4px 0px black;
-}
-
+/* Contenedor de los botones del hero del home */
 .pane_buttons {
   display: flex;
-  justify-content: space-around;
-  width: 100%;
-  max-width: 500px;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 0.5rem;
 }
 
-/* Botones del hero: se usa la clase (no la etiqueta) para que el mismo estilo
-   aplique tanto a <a> (index.html) como a <button> (resto de páginas) */
+/* Botones del hero estilo comando ("./work", "./contact"):
+   borde fino amarillo, fondo transparente y fuente de terminal */
 .pane_buttons .hero-btn {
   /* Centra el texto dentro del botón (un <a> no lo hace por defecto) */
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  width: 40%;
-  max-width: 170px;
-  height: 35px;
-  font-family: var(--font-text);
-  font-weight: bold;
-  font-size: 120%;
-  border-radius: 5px;
+  padding: 0.4rem 1rem;
+  font-family: var(--font-terminal);
+  font-size: 1rem;
+  color: var(--color-firstYellow);
+  background-color: transparent;
+  border: 1px solid var(--color-firstYellow);
+  border-radius: 4px;
   cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.pane_buttons .hero-btn:first-of-type {
-  background-color: rgba(0, 0, 0, 0.0);
-  border: 2px solid var(--color-firstYellow);
-  color: var(--color-firstYellow);
-}
-
-.pane_buttons .hero-btn:first-of-type:active {
+/* Al presionar (y al pasar el mouse en escritorio): se rellena de amarillo */
+.pane_buttons .hero-btn:active {
   background-color: var(--color-firstYellow);
-  border: 2px solid var(--color-firstYellow);
   color: var(--text-black);
-}
-
-.pane_buttons .hero-btn:last-of-type {
-  background-color: var(--color-firstYellow);
-  border: 2px solid var(--color-firstYellow);
-  color: var(--text-black);
-}
-
-.pane_buttons .hero-btn:last-of-type:active {
-  background-color: rgba(0, 0, 0, 0.0);
-  border: 2px solid var(--color-firstYellow);
-  color: var(--color-firstYellow);
 }
 
 /*  ---- Home-Projects ----  */
@@ -1375,29 +1344,14 @@ a {
     align-items: start;
   }
 
-  .pane_text {
-    margin-left: 3rem;
-  }
-
-  .pane_text h3,
-  .pane_text h1 {
-    text-align: left;
-  }
-
-  .pane_text h1 {
-    font-size: 1.8rem;
-  }
-
-  .pane_buttons .hero-btn:first-of-type:hover {
+  /* Botones del hero: se rellenan de amarillo al pasar el mouse */
+  .pane_buttons .hero-btn:hover {
     background-color: var(--color-firstYellow);
-    border: 2px solid var(--color-firstYellow);
     color: var(--text-black);
   }
 
-  .pane_buttons .hero-btn:last-of-type:hover {
-    background-color: rgba(0, 0, 0, 0.0);
-    border: 2px solid var(--color-firstYellow);
-    color: var(--color-firstYellow);
+  .pane_name {
+    font-size: 2.2rem;
   }
 
   /* ---- Hero(short-version) ---- */
@@ -1406,11 +1360,27 @@ a {
     height: 20vh;
   }
 
-  /* Panel terminal: "stretch" pisa el "align-items: start" de ".hero .pane"
-     (definido arriba en este media query) para que la barra ocupe todo el ancho */
-  .hero--short .pane {
+  /* Panel terminal (todas las páginas): "stretch" pisa el "align-items: start"
+     de ".hero .pane" (definido arriba en este media query) para que la barra
+     ocupe todo el ancho */
+  .hero .pane--terminal {
     align-items: stretch;
     max-width: 700px;
+  }
+
+  /* Home: la terminal vuelve a ocupar el ancho completo (95%) y su parte
+     derecha queda detrás de la foto (z-index 890 del panel < 900 de la foto).
+     El texto queda a la izquierda, así que la foto no lo tapa. */
+  .hero .pane--home {
+    max-width: none;
+  }
+
+  /* El título de la barra va junto a los puntos (no centrado),
+     para que no quede escondido detrás de la foto */
+  .pane--home .pane_title {
+    position: static;
+    transform: none;
+    margin-left: 0.75rem;
   }
 
   .pane_title {
