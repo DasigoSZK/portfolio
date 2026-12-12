@@ -797,7 +797,7 @@ a {
 
 .footer_content {
   width: 100%;
-  max-width: 1200px;
+  max-width: var(--max-width);
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   justify-content: space-evenly;
@@ -807,7 +807,12 @@ a {
 }
 
 .footer_links a {
-  color: #000;
+  color: var(--text-black);
+}
+
+/* Link pendiente (CV sin PDF todavía): texto atenuado y no clicable */
+.link_soon {
+  opacity: 0.6;
 }
 
 .link {
@@ -831,7 +836,7 @@ a {
 .footer_hr {
   border: 1px solid black;
   width: 80%;
-  max-width: 1200%;
+  max-width: var(--max-width);
   margin-top: 1rem;
   margin-bottom: 1rem;
 }
@@ -839,8 +844,8 @@ a {
 .footer_copyright {
   text-align: center;
   font-size: 1rem;
+  margin-top: 0;
   margin-bottom: 1rem;
-  font-weight: 400;
 }
 
 
