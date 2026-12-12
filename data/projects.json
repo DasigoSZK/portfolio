@@ -1,0 +1,34 @@
+[
+  {
+    "title": "Login CRUD",
+    "image": "assets/projects/login-crud.png",
+    "description": "A user-friendly application that allows individuals to create accounts and manage their profiles effortlessly. With this CRUD functionality, users can easily register by providing essential information, such as their name, email, and password.",
+    "url": "#",
+    "repo": "#",
+    "technologies": ["HTML", "CSS", "JavaScript", "Node.js", "MongoDB"]
+  },
+  {
+    "title": "SwiftPay API",
+    "image": "assets/projects/swiftpay-api.webp",
+    "description": "The SwiftPay API is a cutting-edge, secure, and highly scalable payment gateway that revolutionizes online transactions. Seamlessly integrating with e-commerce websites and applications, SwiftPay ensures swift, safe, and hassle-free payment processing for your business.",
+    "url": null,
+    "repo": "#",
+    "technologies": ["Node.js", "JavaScript", "MongoDB"]
+  },
+  {
+    "title": "FinEase",
+    "image": "assets/projects/finease.png",
+    "description": "FinEase is a state-of-the-art digital banking platform that redefines the way you manage your finances. Say goodbye to the hassle of traditional banking and embrace a world of convenience and control right at your fingertips.",
+    "url": "#",
+    "repo": null,
+    "technologies": ["HTML", "CSS", "JavaScript", "Java"]
+  },
+  {
+    "title": "JobQuest",
+    "image": "assets/projects/jobquest.png",
+    "description": "JobQuest is your all-in-one destination for navigating the ever-evolving job market. Whether you're a seasoned professional seeking a career change or a recent graduate taking your first steps into the workforce, JobQuest is your trusted companion on your employment journey.",
+    "url": null,
+    "repo": null,
+    "technologies": ["HTML", "CSS", "JavaScript", "PHP", "SQL", "Python"]
+  }
+]

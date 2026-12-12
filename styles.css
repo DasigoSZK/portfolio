@@ -447,6 +447,7 @@ a {
   margin-right: auto;
 }
 
+/* Carpeta = <button>: se le quitan los estilos por defecto del navegador */
 .folder {
   max-width: 120px;
   width: 100%;
@@ -454,20 +455,37 @@ a {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
   cursor: pointer;
+}
+
+.folder:focus-visible {
+  outline: 2px solid var(--color-firstYellow);
+  outline-offset: 4px;
 }
 
 .folder img {
   width: 72px;
 }
 
-.folder h4 {
+.folder_name {
+  display: block;
   font-size: 1.25rem;
+  font-weight: bold;
   line-height: 130%;
   text-align: center;
   background-color: var(--color-secondPurple);
   margin-top: 0.25rem;
   width: 100%;
+}
+
+/* Carpeta elegida (la clase la pone js/home_projects.js) */
+.folder--selected .folder_name {
+  color: var(--color-folderSelected);
 }
 
 .projects_preview {
@@ -491,21 +509,25 @@ a {
   max-width: 420px;
 }
 
-.home_projects button {
-  margin-top: 1rem;
-  max-width: 400px;
-}
-
-.folder:nth-child(5),
-.folder:nth-child(6) {
-  display: none;
+/* Botones del proyecto ("Go to Website" / "Code"): se ocultan con .none si no hay URL */
+.preview_links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  width: 100%;
+  margin-top: 2rem;
 }
 
 .projects_button {
   text-align: center;
-  display: block;
-  margin-top: 2rem;
   max-width: 400px;
+}
+
+/* Mensaje si el JSON no carga o está vacío */
+.projects_message {
+  font-family: var(--font-terminal);
+  color: var(--color-error);
 }
 
 /*  ---- Home-Slider ----  */
@@ -1437,11 +1459,6 @@ a {
 
   .projects_folders {
     grid-template-columns: repeat(3, minmax(120px, 1fr));
-  }
-
-  .folder:nth-child(5),
-  .folder:nth-child(6) {
-    display: flex;
   }
 
 
