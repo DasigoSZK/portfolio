@@ -995,14 +995,15 @@ a {
 
 /* ---- About INFO ---- */
 
+/* Sin altura fija: la caja crece con el texto (con "height" el texto desbordaba
+   y quedaba debajo de .about_skills) */
 .about_info {
-  height: 70vh;
   width: 100%;
   max-width: 800px;
   margin-left: auto;
   margin-right: auto;
   position: relative;
-  margin-bottom: 5rem;
+  margin-bottom: 10rem;
 }
 
 .info_text {
