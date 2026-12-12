@@ -9,7 +9,6 @@
   --color-folderSelected: #896aaa;
   --color-input: #3b3936;
   --color-inputPlaceholder: #a8a8a8;
-  --color-Black50: rgba(0, 0, 0, 0.6);
   --color-white: #fff;
   --color-technologies1: #501a8a;
   --color-technologies2: #381261;
@@ -360,20 +359,14 @@ a {
   cursor: pointer;
 }
 
+/* Posición de la ventana de terminal dentro del hero (su aspecto está en .pane--terminal) */
 .hero .pane {
   position: absolute;
-  background-color: var(--color-Black50);
   width: 95%;
-  height: 180px;
   bottom: 5%;
   left: 50%;
   right: 50%;
   transform: translateX(-50%);
-  border-radius: 10px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-around;
-  align-items: center;
   z-index: 910;
 }
 
@@ -395,10 +388,12 @@ a {
   margin-top: 0.5rem;
 }
 
-/* Botones estilo comando ("./work", "./contact" del hero y "./send" del
-   formulario): borde fino amarillo, fondo transparente y fuente de terminal */
+/* Botones estilo comando ("./work", "./contact" del hero, "./send" del formulario y
+   .cmd-btn de los proyectos): borde fino amarillo, fondo transparente y fuente de terminal.
+   .cmd-btn es la clase para botones nuevos (.hero-btn además dispara un sonido). */
 .pane_buttons .hero-btn,
-.form_submit {
+.form_submit,
+.cmd-btn {
   /* Centra el texto dentro del botón (un <a> no lo hace por defecto) */
   display: inline-flex;
   justify-content: center;
@@ -416,7 +411,8 @@ a {
 
 /* Al presionar (y al pasar el mouse en escritorio): se rellena de amarillo */
 .pane_buttons .hero-btn:active,
-.form_submit:active {
+.form_submit:active,
+.cmd-btn:active {
   background-color: var(--color-firstYellow);
   color: var(--text-black);
 }
@@ -908,15 +904,11 @@ a {
   bottom: -50%;
 }
 
-/* Panel estilo terminal (about, work, contact): reemplaza al panel del home.
-   Se usa ".hero .pane--terminal" para igualar la especificidad de ".hero .pane"
-   y poder sobrescribir su altura fija y alineación. */
-.hero .pane--terminal {
-  height: auto;
-  padding: 0;
-  /* stretch: la barra superior ocupa todo el ancho de la ventana */
-  align-items: stretch;
-  justify-content: flex-start;
+/* Ventana de terminal: componente reutilizable (hero de las 4 páginas, proyectos del home
+   y workcards). Estructura: .pane_bar (puntos + título) y .pane_body (contenido). */
+.pane--terminal {
+  display: flex;
+  flex-direction: column;
   background-color: var(--color-terminal-bg);
   border: 1px solid var(--color-terminal-bar);
   border-radius: 8px;
@@ -1407,12 +1399,12 @@ a {
 
   .hero .pane {
     z-index: 890;
-    align-items: start;
   }
 
   /* Botones estilo comando: se rellenan de amarillo al pasar el mouse */
   .pane_buttons .hero-btn:hover,
-  .form_submit:hover {
+  .form_submit:hover,
+  .cmd-btn:hover {
     background-color: var(--color-firstYellow);
     color: var(--text-black);
   }
@@ -1427,11 +1419,8 @@ a {
     height: 20vh;
   }
 
-  /* Panel terminal (todas las páginas): "stretch" pisa el "align-items: start"
-     de ".hero .pane" (definido arriba en este media query) para que la barra
-     ocupe todo el ancho */
+  /* Ventana del hero (todas las páginas): ancho máximo en escritorio */
   .hero .pane--terminal {
-    align-items: stretch;
     max-width: 700px;
   }
 
