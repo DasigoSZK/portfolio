@@ -1290,13 +1290,20 @@ a {
   background-color: var(--color-technologies6);
 }
 
+/* Botones de la workcard ("Go to Website" / "Code"), uno debajo del otro */
+.workcard_links {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
 .workcard_button {
   display: block;
   background-color: var(--color-secondPurple);
   border: 2px solid var(--color-secondPurple);
   padding: 1rem;
   border-radius: 5px;
-  margin-top: 2.5rem;
   font-weight: bold;
   text-align: center;
   font-size: 150%;
@@ -1512,9 +1519,8 @@ a {
     margin-right: auto;
   }
 
-  .workcard_button {
+  .workcard_links {
     grid-area: btn;
-
   }
 
 }
