@@ -23,7 +23,7 @@
   --text-black: #000;
   --title-color: #f9d342;
   --font-text: "Roboto", "sans-serif";
-  --font-text-special: "VT323", "Roboto", "sans-serif";
+  --font-text-special: var(--font-terminal);
   --font-terminal: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
   /*Terminal (hero corto)*/
   --color-terminal-bg: rgba(20, 20, 20, 0.92);
@@ -487,7 +487,7 @@ a {
 .projects_preview p {
   font-family: var(--font-text-special);
   line-height: 120%;
-  font-size: 110%;
+  font-size: 0.9rem;
   max-width: 420px;
 }
 
@@ -554,8 +554,10 @@ a {
   -webkit-text-stroke: 1px var(--color-secondPurple);
 }
 
+/* Tamaño reducido: el slider tiene altura fija (200px) y JetBrains Mono es más ancha */
 .slide_text {
   font-family: var(--font-text-special);
+  font-size: 0.85rem;
   margin-top: 0;
   text-wrap: balance;
   text-align: center;
