@@ -565,6 +565,7 @@ a {
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  margin: 0;
   padding: 0.5rem;
 }
 
@@ -572,21 +573,33 @@ a {
   width: 80px;
 }
 
-.slide_title {
-  font-family: var(--font-text);
-  font-size: 1.10rem;
-  font-weight: bold;
-  color: #fff;
-  -webkit-text-stroke: 1px var(--color-secondPurple);
-}
-
-/* Tamaño reducido: el slider tiene altura fija (200px) y JetBrains Mono es más ancha */
+/* Cita (<blockquote>): sin el margen por defecto del navegador.
+   Las comillas las agrega el CSS (open-quote / close-quote) */
 .slide_text {
+  margin: 0;
   font-family: var(--font-text-special);
   font-size: 0.85rem;
-  margin-top: 0;
   text-wrap: balance;
   text-align: center;
+}
+
+.slide_text::before {
+  content: open-quote;
+}
+
+.slide_text::after {
+  content: close-quote;
+}
+
+/* Autor del testimonio: nombre y rol, uno debajo del otro */
+.slide_name,
+.slide_role {
+  display: block;
+  text-align: center;
+}
+
+.slide_name {
+  font-weight: bold;
 }
 
 .slider_pointers {
