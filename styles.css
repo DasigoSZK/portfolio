@@ -551,24 +551,21 @@ a {
   position: relative;
 }
 
-.slider_container {
-  width: 300%;
-  height: 100%;
-  position: absolute;
+/* Pista con todos los slides en fila: el JS la desplaza de a 100% (un slide) */
+.slider_track {
   display: flex;
-  top: 0;
-  left: 0;
+  height: 100%;
+  transition: transform 0.5s ease;
 }
 
+/* Cada slide ocupa el ancho completo del slider, sin importar cuántos haya */
 .slide {
+  flex: 0 0 100%;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   padding: 0.5rem;
-  width: 33.3333%;
-  height: 100%;
-  transition: transform 0.3s ease;
 }
 
 .slide_img {
@@ -593,29 +590,27 @@ a {
 }
 
 .slider_pointers {
-  width: 20%;
-  height: 20%;
   position: absolute;
   bottom: 5%;
   left: 50%;
   transform: translateX(-50%);
-}
-
-.slider_pointers ul {
   display: flex;
-  justify-content: space-between;
-  align-items: end;
-  height: 100%;
+  gap: 0.75rem;
 }
 
-.slider_pointers li {
-  border: 2px solid #651dad;
+/* Punto = <button>: se le quitan los estilos por defecto del navegador */
+.slider_dot {
   width: 10px;
   height: 10px;
+  padding: 0;
+  background-color: transparent;
+  border: 2px solid #651dad;
   border-radius: 50%;
+  cursor: pointer;
 }
 
-.pointer--active {
+/* Punto del slide visible (aria-current lo pone js/slider.js) */
+.slider_dot[aria-current="true"] {
   background-color: #651dad;
 }
 

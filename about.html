@@ -157,7 +157,8 @@
 
       <!-- Slider de testimonios -->
       <article class="home_slider">
-        <div class="slider_container">
+        <!-- Pista: contiene todos los slides en fila; el JS la desplaza -->
+        <div class="slider_track">
           <div class="slide">
             <img class="slide_img" src="./assets/home/avatar-1.png" alt="8-bit/pixelart style avatar 1">
             <h4 class="slide_title">Fake First Name</h4>
@@ -180,12 +181,11 @@
               to others."</p>
           </div>
         </div>
+        <!-- Un punto por slide (el JS marca el activo con aria-current) -->
         <div class="slider_pointers">
-          <ul>
-            <li class="pointer--active"></li>
-            <li></li>
-            <li></li>
-          </ul>
+          <button class="slider_dot" type="button" aria-label="Show testimonial 1"></button>
+          <button class="slider_dot" type="button" aria-label="Show testimonial 2"></button>
+          <button class="slider_dot" type="button" aria-label="Show testimonial 3"></button>
         </div>
       </article>
 

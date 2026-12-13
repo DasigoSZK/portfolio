@@ -1,37 +1,46 @@
 const d = document;
-let $slider = d.querySelector(".slider_container");
-let $slide = d.querySelectorAll(".slide");
-let $pointers = d.querySelectorAll(".slider_pointers ul li");
-let percentage = 0;
-let moves = 0;
 
-export function autoSlider() {
+// Slider automático de testimonios: avanza cada "delay" ms, se pausa con el mouse
+// o el foco del teclado encima, y los puntos permiten saltar a un slide.
+// La cantidad de slides sale del HTML: para sumar uno no hay que tocar el JS.
+export function autoSlider(sliderSelector, delay = 7000) {
+  const $slider = d.querySelector(sliderSelector);
+  if (!$slider) return;
 
-  let slideInterval = setInterval(() => {
-    moveSlider();
-  }, 3000);
+  const $track = $slider.querySelector(".slider_track");
+  const $dots = $slider.querySelectorAll(".slider_dot");
+  const total = $track.children.length;
+  let current = 0;
+  let timer;
 
-  function moveSlider() {
+  // Muestra el slide "index": mueve la pista entera y marca su punto
+  const goTo = (index) => {
+    // El módulo (%) hace que después del último vuelva al primero
+    current = (index + total) % total;
+    $track.style.transform = `translateX(-${current * 100}%)`;
+    $dots.forEach(($dot, i) => $dot.setAttribute("aria-current", i === current));
+  };
 
-    if (percentage > -200) {
-      percentage -= 100;
-      moves++;
-    } else {
-      percentage = 0;
-      moves = 0;
-    }
+  // Arranca y detiene el avance automático.
+  // start() limpia antes el timer anterior para no dejar dos intervalos corriendo
+  const stop = () => clearInterval(timer);
+  const start = () => {
+    stop();
+    timer = setInterval(() => goTo(current + 1), delay);
+  };
 
-    //Slide Switch
-    $slide.forEach((slide) => {
-      slide.style.transform = `translateX(${percentage}%)`;
-    })
+  // Pausa mientras el mouse o el foco del teclado están sobre el slider
+  $slider.addEventListener("mouseenter", stop);
+  $slider.addEventListener("mouseleave", start);
+  $slider.addEventListener("focusin", stop);
+  $slider.addEventListener("focusout", start);
 
-    //Pointer Switch
-    let $lastActivePointer = d.querySelector(".pointer--active");
-    $lastActivePointer.classList.remove("pointer--active");
+  // Clic en un punto: salta a ese slide
+  d.addEventListener("click", (e) => {
+    if (!e.target.matches(`${sliderSelector} .slider_dot`)) return;
+    goTo([...$dots].indexOf(e.target));
+  });
 
-    $pointers[moves].classList.add("pointer--active");
-
-  }
-
+  goTo(0);
+  start();
 }
