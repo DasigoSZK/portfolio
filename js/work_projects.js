@@ -1,4 +1,4 @@
-import { getProjects, renderMessage } from "./projects_data.js";
+import { getProjects, renderMessage, toSlug } from "./projects_data.js";
 
 const d = document;
 
@@ -40,6 +40,7 @@ export async function workProjects(container, template) {
     // Las tarjetas impares invierten el lado de la imagen (solo se nota en escritorio)
     if (index % 2 === 1) $card.classList.add("workcard--reverse");
 
+    $card.querySelector(".workcard_path").textContent = `~/work/${toSlug(project.title)}`;
     $card.querySelector(".workcard_title").textContent = project.title;
 
     const $img = $card.querySelector(".workcard_img");
@@ -48,11 +49,11 @@ export async function workProjects(container, template) {
 
     $card.querySelector(".workcard_text").textContent = project.description;
 
-    // Una etiqueta por tecnología, rotando los 6 colores (.tech, .tech--2 … .tech--6)
+    // Una etiqueta (chip) por tecnología
     const $techs = $card.querySelector(".technologies_container");
-    project.technologies.forEach((tech, i) => {
+    project.technologies.forEach(tech => {
       const $tech = d.createElement("span");
-      $tech.className = i % 6 === 0 ? "tech" : `tech tech--${(i % 6) + 1}`;
+      $tech.className = "tech";
       $tech.textContent = tech;
       $techs.appendChild($tech);
     });

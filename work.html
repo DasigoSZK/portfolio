@@ -85,23 +85,32 @@
 
     <!-- Plantilla de una workcard: el JS la clona una vez por proyecto -->
     <template id="workcard-template">
-      <article class="workcard">
+      <article class="pane pane--terminal workcard">
 
-        <h2 class="workcard_title"></h2>
-
-        <img class="workcard_img" alt="">
-
-        <p class="workcard_text"></p>
-
-        <div class="workcard_technologies">
-          <h3 class="technologies_title">Technologies:</h3>
-          <div class="technologies_container"></div>
+        <div class="pane_bar" aria-hidden="true">
+          <span class="pane_dot"></span><span class="pane_dot"></span><span class="pane_dot"></span>
+          <span class="pane_title workcard_path"></span>
         </div>
 
-        <!-- Cada link se quita de la tarjeta si el proyecto no tiene esa URL -->
-        <div class="workcard_links">
-          <a class="workcard_button workcard_url" target="_blank" rel="noopener noreferrer">Go to Website</a>
-          <a class="workcard_button workcard_repo" target="_blank" rel="noopener noreferrer">Code</a>
+        <div class="pane_body workcard_body">
+
+          <h2 class="workcard_title"></h2>
+
+          <img class="workcard_img" alt="">
+
+          <p class="workcard_text"></p>
+
+          <div class="workcard_technologies">
+            <h3 class="technologies_title">Technologies:</h3>
+            <div class="technologies_container"></div>
+          </div>
+
+          <!-- Cada link se quita de la tarjeta si el proyecto no tiene esa URL -->
+          <div class="workcard_links">
+            <a class="cmd-btn workcard_url" target="_blank" rel="noopener noreferrer">Live site</a>
+            <a class="cmd-btn workcard_repo" target="_blank" rel="noopener noreferrer">Source code</a>
+          </div>
+
         </div>
 
       </article>
