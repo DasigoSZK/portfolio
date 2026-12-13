@@ -94,17 +94,37 @@
       <div class="container">
 
         <!-- Projects -->
-        <!-- Las carpetas y el contenido del visualizador se generan desde data/projects.json
+        <!-- Ventana "explorador": carpetas arriba y, dentro, otra ventana con el proyecto elegido.
+             Las carpetas y el contenido del visualizador se generan desde data/projects.json
              (js/home_projects.js) -->
-        <article class="home_projects" id="projects">
-          <div class="projects_folders"></div>
-          <div class="projects_preview">
-            <img class="preview_img" alt="">
-            <p class="preview_text"></p>
+        <article class="pane pane--terminal home_projects" id="projects">
+          <div class="pane_bar" aria-hidden="true">
+            <span class="pane_dot"></span><span class="pane_dot"></span><span class="pane_dot"></span>
+            <span class="pane_title">dasigo@portfolio: ~/projects</span>
           </div>
-          <div class="preview_links">
-            <a class="button projects_button preview_url none" target="_blank" rel="noopener noreferrer">Go to Website</a>
-            <a class="button projects_button preview_repo none" target="_blank" rel="noopener noreferrer">Code</a>
+
+          <div class="pane_body projects_explorer">
+            <h2 class="projects_heading"><span aria-hidden="true">&gt; </span>ls ~/projects</h2>
+
+            <div class="projects_folders"></div>
+
+            <!-- Visualizador: ventana interna con el proyecto elegido -->
+            <div class="pane pane--terminal projects_window">
+              <div class="pane_bar" aria-hidden="true">
+                <span class="pane_dot"></span><span class="pane_dot"></span><span class="pane_dot"></span>
+                <span class="pane_title preview_path"></span>
+              </div>
+              <div class="pane_body projects_preview">
+                <h3 class="preview_title"></h3>
+                <img class="preview_img" alt="">
+                <p class="preview_text"></p>
+                <!-- Los links empiezan ocultos: el JS los muestra si el proyecto tiene URL -->
+                <div class="preview_links">
+                  <a class="cmd-btn preview_url" target="_blank" rel="noopener noreferrer" hidden>Live site</a>
+                  <a class="cmd-btn preview_repo" target="_blank" rel="noopener noreferrer" hidden>Source code</a>
+                </div>
+              </div>
+            </div>
           </div>
         </article>
 

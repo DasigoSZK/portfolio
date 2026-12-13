@@ -1,4 +1,4 @@
-import { getProjects, renderMessage, setLink } from "./projects_data.js";
+import { getProjects, renderMessage, setLink, toSlug } from "./projects_data.js";
 
 const d = document;
 const FOLDER_ICON = "assets/home/folder-icon2.png";
@@ -11,24 +11,29 @@ export async function homeProjects(root, template) {
   const $template = d.querySelector(template);
   if (!$root || !$template) return;
 
+  const $explorer = $root.querySelector(".projects_explorer");
   const $folders = $root.querySelector(".projects_folders");
+  const $preview = $root.querySelector(".projects_preview");
+  const $previewPath = $root.querySelector(".preview_path");
+  const $previewTitle = $root.querySelector(".preview_title");
   const $previewImg = $root.querySelector(".preview_img");
   const $previewText = $root.querySelector(".preview_text");
   const $url = $root.querySelector(".preview_url");
   const $repo = $root.querySelector(".preview_repo");
 
-  // Carga de datos: si falla o no hay proyectos, se muestra un mensaje en lugar de la sección vacía
+  // Carga de datos: si falla o no hay proyectos, se muestra un mensaje dentro de la ventana
+  // (reemplaza el cuerpo; la barra de la ventana queda)
   let projects;
   try {
     projects = await getProjects();
   } catch (err) {
     console.error(err);
-    renderMessage($root, "error: could not load projects");
+    renderMessage($explorer, "error: could not load projects");
     return;
   }
 
   if (projects.length === 0) {
-    renderMessage($root, "no projects yet");
+    renderMessage($explorer, "no projects yet");
     return;
   }
 
@@ -55,11 +60,18 @@ export async function homeProjects(root, template) {
       $folder.querySelector("img").src = isSelected ? FOLDER_ICON_SELECTED : FOLDER_ICON;
     });
 
+    $previewPath.textContent = `~/projects/${toSlug(project.title)}`;
+    $previewTitle.textContent = project.title;
     $previewImg.src = project.image;
     $previewImg.alt = `${project.title} website preview`;
     $previewText.textContent = project.description;
     setLink($url, project.url);
     setLink($repo, project.repo);
+
+    // Fundido corto del contenido, salvo que el usuario prefiera menos movimiento
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      $preview.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: "ease-out" });
+    }
   };
 
   // Al cargar, se muestra el primer proyecto

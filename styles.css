@@ -27,6 +27,7 @@
   /*Terminal (hero corto)*/
   --color-terminal-bg: rgba(20, 20, 20, 0.92);
   --color-terminal-bar: #2b2b2b;
+  --color-terminal-window: #1e1e1e;
   --color-terminal-text: #d4d4d4;
   --color-terminal-red: #ff5f56;
   --color-terminal-yellow: #ffbd2e;
@@ -113,6 +114,12 @@ img {
 a {
   color: var(--text-white);
   text-decoration: none;
+}
+
+/* El atributo "hidden" oculta siempre, aunque otra regla defina "display"
+   (a diferencia de .none, que el CSS sí puede pisar a propósito) */
+[hidden] {
+  display: none !important;
 }
 
 
@@ -234,27 +241,6 @@ a {
 .burger:focus-visible {
   outline: 2px solid var(--text-black);
   outline-offset: 4px;
-}
-
-/* ---- Button ---- */
-
-.button {
-  background-color: var(--color-secondPurple);
-  color: var(--text-white);
-  border: 2px solid var(--color-secondPurple);
-  padding: 1rem;
-  border-radius: 5px;
-  font-weight: bold;
-  font-family: var(--font-text);
-  border: 0;
-  width: 70%;
-  font-size: 150%;
-  cursor: pointer;
-}
-
-.button:active {
-  background-color: transparent;
-  border: 4px solid var(--color-secondPurple);
 }
 
 /* ---- Card ---- */
@@ -419,28 +405,45 @@ a {
 
 /*  ---- Home-Projects ----  */
 
+/* Ventana "explorador" (.pane--terminal): fondo propio para que las carpetas
+   no queden sobre las estrellas. Sin altura fija: crece con su contenido. */
 .home_projects {
-  height: calc(100vh - var(--nav-size));
   width: 100%;
   max-width: 800px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  margin-top: 4rem;
 }
 
+/* .home * centra todo con margin auto: dentro de la ventana se anula,
+   para que los puntos de la barra y el contenido queden alineados a la izquierda */
+.home_projects * {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+/* Doble clase para ganarle al "gap" de .pane_body, que está más abajo en el archivo */
+.pane_body.projects_explorer {
+  gap: 1.5rem;
+}
+
+/* Encabezado estilo comando: "> ls ~/projects" (mismo estilo que .pane_command del hero) */
+.projects_heading {
+  font-family: var(--font-terminal);
+  font-size: 1.1rem;
+  color: var(--color-terminal-text);
+}
+
+.projects_heading span {
+  color: var(--color-firstYellow);
+}
+
+/* Carpetas como íconos de escritorio: tantas columnas como entren
+   (auto-fit descarta las columnas vacías y reparte el espacio entre las carpetas) */
 .projects_folders {
   display: grid;
-  grid-template-columns: repeat(2, minmax(120px, 1fr));
-  align-content: center;
-  gap: 10%;
-  width: 100%;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 1.5rem 1rem;
   justify-items: center;
-  height: 25%;
-  margin-bottom: 1rem;
-  max-width: 80%;
-  margin-left: auto;
-  margin-right: auto;
+  width: 100%;
 }
 
 /* Carpeta = <button>: se le quitan los estilos por defecto del navegador */
@@ -470,54 +473,64 @@ a {
 
 .folder_name {
   display: block;
-  font-size: 1.25rem;
-  font-weight: bold;
-  line-height: 130%;
+  margin-top: 0.4rem;
+  padding: 0.1rem 0.4rem;
+  font-family: var(--font-terminal);
+  font-size: 0.85rem;
+  line-height: 1.3;
   text-align: center;
-  background-color: var(--color-secondPurple);
-  margin-top: 0.25rem;
-  width: 100%;
+  color: var(--text-white);
+  border-radius: 2px;
 }
 
-/* Carpeta elegida (la clase la pone js/home_projects.js) */
+/* Carpeta elegida (la clase la pone js/home_projects.js): el fondo del nombre
+   es del mismo violeta que el ícono de carpeta seleccionada */
 .folder--selected .folder_name {
-  color: var(--color-folderSelected);
+  background-color: var(--color-folderSelected);
 }
 
-.projects_preview {
-  background-color: var(--color-thirdDarkgray);
-  border-radius: 5px;
-  padding: 2rem;
-  border: 2px solid white;
-  margin-top: 1rem;
+/* Ventana interna: gris un poco más claro, como abierta "encima" del explorador.
+   Doble clase para ganarle al fondo de .pane--terminal, que está más abajo en el archivo */
+.pane--terminal.projects_window {
+  width: 100%;
+  background-color: var(--color-terminal-window);
 }
 
-.projects_preview img {
-  margin-left: auto;
-  margin-right: auto;
+/* Doble clase para ganarle al "gap" de .pane_body, que está más abajo en el archivo */
+.pane_body.projects_preview {
+  gap: 1rem;
+}
+
+.preview_title {
+  font-family: var(--font-terminal);
+  font-size: 1.25rem;
+  color: var(--text-white);
+}
+
+/* Imagen siempre 16:9, recortada desde arriba (muestra el encabezado del sitio) */
+.preview_img {
   display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top;
+  border: 1px solid var(--color-input-border);
+  border-radius: 4px;
 }
 
-.projects_preview p {
+.preview_text {
+  margin: 0;
   font-family: var(--font-text-special);
-  line-height: 120%;
   font-size: 0.9rem;
-  max-width: 420px;
+  line-height: 1.5;
+  color: var(--color-terminal-text);
 }
 
-/* Botones del proyecto ("Go to Website" / "Code"): se ocultan con .none si no hay URL */
+/* Botones del proyecto ("Live site" / "Source code"): el JS los oculta con "hidden" si no hay URL */
 .preview_links {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 1rem;
-  width: 100%;
-  margin-top: 2rem;
-}
-
-.projects_button {
-  text-align: center;
-  max-width: 400px;
 }
 
 /* Mensaje si el JSON no carga o está vacío */
@@ -1451,11 +1464,6 @@ a {
     font-size: 1.35rem;
   }
 
-  /* ---- Home-Projects ---- */
-
-  .projects_folders {
-    grid-template-columns: repeat(3, minmax(120px, 1fr));
-  }
 
 
 
