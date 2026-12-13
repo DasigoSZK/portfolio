@@ -537,96 +537,6 @@ a {
   color: var(--color-error);
 }
 
-/*  ---- Home-Slider ----  */
-
-.home_slider {
-  width: 100%;
-  max-width: 800px;
-  height: 200px;
-  margin: 6rem auto;
-  background-color: var(--color-thirdDarkgray);
-  border: 2px solid white;
-  border-radius: 5px;
-  overflow: hidden;
-  position: relative;
-}
-
-/* Pista con todos los slides en fila: el JS la desplaza de a 100% (un slide) */
-.slider_track {
-  display: flex;
-  height: 100%;
-  transition: transform 0.5s ease;
-}
-
-/* Cada slide ocupa el ancho completo del slider, sin importar cuántos haya */
-.slide {
-  flex: 0 0 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  margin: 0;
-  padding: 0.5rem;
-}
-
-.slide_img {
-  width: 80px;
-}
-
-/* Cita (<blockquote>): sin el margen por defecto del navegador.
-   Las comillas las agrega el CSS (open-quote / close-quote) */
-.slide_text {
-  margin: 0;
-  font-family: var(--font-text-special);
-  font-size: 0.85rem;
-  text-wrap: balance;
-  text-align: center;
-}
-
-.slide_text::before {
-  content: open-quote;
-}
-
-.slide_text::after {
-  content: close-quote;
-}
-
-/* Autor del testimonio: nombre y rol, uno debajo del otro */
-.slide_name,
-.slide_role {
-  display: block;
-  text-align: center;
-}
-
-.slide_name {
-  font-weight: bold;
-}
-
-.slider_pointers {
-  position: absolute;
-  bottom: 5%;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 0.75rem;
-}
-
-/* Punto = <button>: se le quitan los estilos por defecto del navegador */
-.slider_dot {
-  width: 10px;
-  height: 10px;
-  padding: 0;
-  background-color: transparent;
-  border: 2px solid #651dad;
-  border-radius: 50%;
-  cursor: pointer;
-}
-
-/* Punto del slide visible (aria-current lo pone js/slider.js) */
-.slider_dot[aria-current="true"] {
-  background-color: #651dad;
-}
-
 /*  ---- Home-Contact ----  */
 
 .home_contact {
@@ -1147,6 +1057,138 @@ a {
   transform: translateX(-50%);
   top: -13%;
   z-index: 790;
+}
+
+
+
+/* ---- About TESTIMONIALS ---- */
+
+/* Caja del slider: misma paleta y sombra que las ventanas de terminal, pero sin barra.
+   Sin altura fija: la define el slide más alto, así el texto nunca se desborda.
+   Sin padding a los costados: si no, el slide anterior y el siguiente asomarían
+   por los bordes (overflow:hidden recorta en el borde, no en el contenido). */
+.testimonials {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 800px;
+  margin: 6rem auto 0;
+  padding: 1.5rem 0 1.25rem;
+  background-color: var(--color-terminal-bg);
+  border: 1px solid var(--color-input-border);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+
+/* Pista con todos los slides en fila: el JS la desplaza de a 100% (un slide) */
+.slider_track {
+  display: flex;
+  transition: transform 0.5s ease;
+}
+
+/* Cada slide ocupa el ancho completo del slider, sin importar cuántos haya */
+.slide {
+  flex: 0 0 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin: 0;
+  padding: 0 1.5rem;
+}
+
+/* Avatar pixel-art: "pixelated" evita que el navegador lo vea borroso al escalarlo */
+.slide_img {
+  width: 72px;
+  image-rendering: pixelated;
+}
+
+/* Cita (<blockquote>): sin el margen por defecto del navegador */
+.slide_text {
+  max-width: 560px;
+  margin: 0;
+  font-family: var(--font-text-special);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--color-terminal-text);
+  text-wrap: balance;
+  text-align: center;
+}
+
+/* Comillas agregadas por el CSS, en el amarillo de acento */
+.slide_text::before,
+.slide_text::after {
+  color: var(--color-firstYellow);
+  font-weight: bold;
+}
+
+.slide_text::before {
+  content: open-quote;
+}
+
+.slide_text::after {
+  content: close-quote;
+}
+
+/* Autor del testimonio: nombre y rol, uno debajo del otro */
+.slide_name,
+.slide_role {
+  display: block;
+  font-family: var(--font-terminal);
+  text-align: center;
+}
+
+.slide_name {
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: var(--text-white);
+}
+
+/* Rol como comentario de código: "// Da Vinci University" */
+.slide_role {
+  font-size: 0.8rem;
+  color: var(--text-gray);
+}
+
+.slide_role::before {
+  content: "// ";
+}
+
+.slider_pointers {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+/* Punto = <button> cuadrado (aspecto "pixel"): sin los estilos por defecto del navegador */
+.slider_dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  background-color: transparent;
+  border: 1px solid var(--text-gray);
+  cursor: pointer;
+}
+
+/* Punto del slide visible (aria-current lo pone js/slider.js) */
+.slider_dot[aria-current="true"] {
+  background-color: var(--color-firstYellow);
+  border-color: var(--color-firstYellow);
+}
+
+.slider_dot:focus-visible {
+  outline: 2px solid var(--color-firstYellow);
+  outline-offset: 3px;
+}
+
+/* Si el usuario prefiere menos movimiento, el slide cambia sin deslizarse */
+@media (prefers-reduced-motion: reduce) {
+  .slider_track {
+    transition: none;
+  }
 }
 
 

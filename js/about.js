@@ -9,5 +9,5 @@ d.addEventListener("DOMContentLoaded", (e) => {
   hamburgerMenu(".panel-btn", ".panel", ".menu");
   moveSpacehsip(".skills", ".icons_spaceship");
   currentYear(".footer_year");
-  autoSlider(".home_slider", 7000);
+  autoSlider(".testimonials", 7000);
 })
