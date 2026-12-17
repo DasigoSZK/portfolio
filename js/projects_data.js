@@ -1,14 +1,13 @@
+import { getJSON } from "./get_json.js";
+
 const d = document;
 
 // Ruta del JSON con los proyectos. Se resuelve desde la página HTML, no desde este archivo.
 const PROJECTS_URL = "./data/projects.json";
 
 // Descarga y devuelve el array de proyectos. Si falla, lanza el error para que lo maneje quien llama.
-export async function getProjects(url = PROJECTS_URL) {
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`HTTP ${res.status} al cargar ${url}`);
-
-  return res.json();
+export function getProjects(url = PROJECTS_URL) {
+  return getJSON(url);
 }
 
 // Convierte un título en un nombre de carpeta para la barra de la ventana ("SwiftPay API" → "swiftpay-api")
