@@ -835,8 +835,9 @@ a {
   bottom: -50%;
 }
 
-/* Ventana de terminal: componente reutilizable (hero de las 4 páginas, proyectos del home
-   y workcards). Estructura: .pane_bar (puntos + título) y .pane_body (contenido). */
+/* Ventana de terminal: componente reutilizable (hero de las 4 páginas, proyectos del home,
+   workcards y CV). Estructura: .pane_bar (título) y .pane_body (contenido).
+   Solo el hero lleva los 3 puntos en la barra; las demás ventanas muestran solo la ruta. */
 .pane--terminal {
   display: flex;
   flex-direction: column;
@@ -848,7 +849,7 @@ a {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
 }
 
-/* Barra superior de la ventana (puntos + título) */
+/* Barra superior de la ventana (puntos en el hero + título) */
 .pane_bar {
   position: relative;
   display: flex;
@@ -877,15 +878,23 @@ a {
   background-color: var(--color-terminal-green);
 }
 
-/* Título centrado en la barra, independiente de los puntos */
+/* Título de la barra (la ruta): a la izquierda y en el flujo normal, así le da altura
+   a la barra aunque no haya puntos. Si la ruta es muy larga, se corta con "…" */
 .pane_title {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
   font-family: var(--font-terminal);
   font-size: 0.75rem;
   color: var(--text-gray);
   white-space: nowrap;
+}
+
+/* Hero: título centrado en la barra, independiente de los puntos */
+.hero .pane_title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
 /* Contenido de la terminal */
