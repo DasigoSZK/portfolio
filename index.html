@@ -134,68 +134,69 @@
           </button>
         </template>
 
-        <!-- ContactForm -->
-        <article class="home_contact" id="contact">
-          <h3 class="contact_title">Contact</h3>
-          <form class="contact_form" id="contact-form" novalidate>
+        <!-- ContactForm: ventana de terminal "~/contact" (barra sin puntos: solo el hero los lleva) -->
+        <article class="pane--terminal home_contact" id="contact">
+          <div class="pane_bar" aria-hidden="true">
+            <span class="pane_title">~/contact</span>
+          </div>
 
-            <!-- Configuración de formsubmit.co (campos ocultos) -->
-            <input type="hidden" name="_subject" value="New message from your portfolio">
-            <input type="hidden" name="_template" value="table">
-            <!-- Honeypot anti-spam: invisible para personas; si un bot lo completa, formsubmit descarta el envío -->
-            <input type="text" name="_honey" class="none" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="pane_body contact_body">
+            <h2 class="contact_heading"><span aria-hidden="true">&gt; </span>./contact</h2>
 
-            <div class="form_background">
+            <form class="contact_form" id="contact-form" novalidate>
 
+              <!-- Configuración de formsubmit.co (campos ocultos) -->
+              <input type="hidden" name="_subject" value="New message from your portfolio">
+              <input type="hidden" name="_template" value="table">
+              <!-- Honeypot anti-spam: invisible para personas; si un bot lo completa, formsubmit descarta el envío -->
+              <input type="text" name="_honey" class="none" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-              <!-- Name -->
-              <div class="form_input">
-                <label for="name">Name*:</label>
-                <input id="name" name="name" type="text" pattern="[A-Za-zÀ-ÿ]+([ '\-][A-Za-zÀ-ÿ]+)*" maxlength="50"
-                  placeholder="David Miller" autocomplete="name" required>
+              <div class="form_background">
+
+                <!-- Name -->
+                <div class="form_input">
+                  <label for="name">Name*:</label>
+                  <input id="name" name="name" type="text" pattern="[A-Za-zÀ-ÿ]+([ '\-][A-Za-zÀ-ÿ]+)*" maxlength="50"
+                    placeholder="David Miller" autocomplete="name" required>
+                </div>
+
+                <!-- Phone -->
+                <div class="form_input">
+                  <label for="phone"> Phone*:</label>
+                  <input id="phone" name="phone" type="tel" pattern="\+?[0-9 \-]{7,20}"
+                    placeholder="+54 362 4256356" autocomplete="tel" required>
+                </div>
+
+                <!-- Email -->
+                <div class="form_input">
+                  <label for="email"> Email*:</label>
+                  <input id="email" name="email" type="email" pattern="[^@\s]+@[^@\s]+\.[^@\s]{2,}"
+                    placeholder="DavidMiller@gmail.com" autocomplete="email" required>
+                </div>
+
+                <!-- Message -->
+                <div class="form_textarea">
+                  <label for="message"> Message*:</label>
+                  <textarea id="message" name="message" minlength="10" maxlength="1000"
+                    placeholder="Hi, I'm reaching out to you to..." required></textarea>
+                </div>
+
+              </div>
+            </form>
+
+            <!-- Contact Submit -->
+            <div class="contact_send">
+
+              <div class="contact_loader none">
+                <img src="assets/contact/loader.svg" alt="Enviando...">
               </div>
 
-
-              <!-- Phone -->
-              <div class="form_input">
-                <label for="phone"> Phone*:</label>
-                <input id="phone" name="phone" type="tel" pattern="\+?[0-9 \-]{7,20}"
-                  placeholder="+54 362 4256356" autocomplete="tel" required>
+              <div class="contact_response none">
               </div>
 
-
-              <!-- Email -->
-              <div class="form_input">
-                <label for="email"> Email*:</label>
-                <input id="email" name="email" type="email" pattern="[^@\s]+@[^@\s]+\.[^@\s]{2,}"
-                  placeholder="DavidMiller@gmail.com" autocomplete="email" required>
-              </div>
-
-
-              <!-- Message -->
-              <div class="form_textarea">
-                <label for="message"> Message*:</label>
-                <textarea id="message" name="message" minlength="10" maxlength="1000"
-                  placeholder="Hi, I'm reaching out to you to..." required></textarea>
-              </div>
-
+              <input class="form_submit" type="submit" value="./send" form="contact-form">
 
             </div>
-          </form>
-
-          <!-- Contact Submit -->
-          <div class="contact_send">
-
-
-            <div class="contact_loader none">
-              <img src="assets/contact/loader.svg" alt="Enviando...">
-            </div>
-
-            <div class="contact_response none">
-            </div>
-
-            <input class="form_submit" type="submit" value="./send" form="contact-form">
-
           </div>
         </article>
 

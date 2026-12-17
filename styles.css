@@ -20,6 +20,7 @@
   --font-terminal: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
   /*Terminal (hero corto)*/
   --color-terminal-bg: rgba(20, 20, 20, 0.92);
+  --color-terminal-bg-solid: rgb(20, 20, 20);
   --color-terminal-bar: #2b2b2b;
   --color-terminal-window: #1e1e1e;
   --color-terminal-text: #d4d4d4;
@@ -407,9 +408,12 @@ a {
   margin-top: 4rem;
 }
 
-/* .home * centra todo con margin auto: dentro de la ventana se anula,
-   para que los puntos de la barra y el contenido queden alineados a la izquierda */
-.home_projects * {
+/* .home * centra todo con margin auto: dentro de las ventanas se anula, para que el título
+   de la barra y el contenido queden alineados a la izquierda (en una columna flex, el margin
+   auto además achicaría los elementos). Los centrados a propósito (.form_submit, .contact_send)
+   están más abajo en el archivo y ganan. */
+.home_projects *,
+.home_contact * {
   margin-left: 0;
   margin-right: 0;
 }
@@ -419,8 +423,9 @@ a {
   gap: 1.5rem;
 }
 
-/* Encabezado estilo comando: "> ls ~/projects" (home) y "> ls ~/cv" (contact) */
+/* Encabezado estilo comando: "> ls ~/projects", "> ./contact" y "> ls ~/cv" */
 .projects_heading,
+.contact_heading,
 .cv_heading {
   font-family: var(--font-terminal);
   font-size: 1.1rem;
@@ -428,6 +433,7 @@ a {
 }
 
 .projects_heading span,
+.contact_heading span,
 .cv_heading span {
   color: var(--color-firstYellow);
 }
@@ -541,20 +547,17 @@ a {
 
 /*  ---- Home-Contact ----  */
 
+/* Ventana "~/contact" (index y contact): el aspecto (fondo, borde, sombra) lo da .pane--terminal */
 .home_contact {
   width: 100%;
   max-width: 800px;
-  padding: 1rem 1rem 2rem 1rem;
-  background-color: var(--color-thirdDarkgray);
-  border: 2px solid white;
-  border-radius: 5px;
   margin-top: 5rem;
 }
 
-.contact_title {
-  font-size: 3rem;
-  color: var(--color-firstYellow);
-  text-align: center;
+/* Doble clase para ganarle al "gap"/padding de .pane_body, que está más abajo en el archivo */
+.pane_body.contact_body {
+  gap: 1rem;
+  padding-bottom: 2rem;
 }
 
 /* Formulario: columna de campos con altura automática (crece si aparecen errores) */
@@ -567,7 +570,6 @@ a {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
-  margin-top: 1.5rem;
   width: 100%;
   max-width: 800px;
 }
@@ -596,7 +598,8 @@ a {
   color: var(--color-firstYellow);
 }
 
-/* Campos: fondo de terminal, borde fino y fuente monoespaciada */
+/* Campos: borde fino y fuente monoespaciada. Fondo un poco más claro que la ventana
+   (--color-terminal-window), para que no se confundan con ella */
 .form_input input,
 .form_textarea textarea {
   width: 100%;
@@ -605,7 +608,7 @@ a {
   font-family: var(--font-terminal);
   font-size: 1rem;
   color: var(--color-terminal-text);
-  background-color: var(--color-terminal-bg);
+  background-color: var(--color-terminal-window);
   border: 1px solid var(--color-input-border);
   border-radius: 4px;
   transition: border-color 0.15s ease;
@@ -712,7 +715,7 @@ a {
 .contact_response {
   margin-bottom: 1rem;
   padding: 0.75rem 1rem;
-  background-color: var(--color-terminal-bg);
+  background-color: var(--color-terminal-window);
   border: 1px solid var(--color-input-border);
   border-radius: 4px;
 }
@@ -1232,7 +1235,10 @@ a {
   z-index: 930;
 }
 
+/* Fondo opaco: la antena queda detrás de la ventana y, con el fondo semitransparente
+   de .pane--terminal, se veía "fantasma" a través de ella */
 .home_contact--contact {
+  background-color: var(--color-terminal-bg-solid);
   position: relative;
   z-index: 940;
   margin-left: auto;
