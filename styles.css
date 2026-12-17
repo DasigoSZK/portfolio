@@ -423,10 +423,11 @@ a {
   gap: 1.5rem;
 }
 
-/* Encabezado estilo comando: "> ls ~/projects", "> ./contact" y "> ls ~/cv" */
+/* Encabezado estilo comando: "> ls ~/projects", "> ./contact", "> ls ~/cv" y "> cat about-me.txt" */
 .projects_heading,
 .contact_heading,
-.cv_heading {
+.cv_heading,
+.info_heading {
   font-family: var(--font-terminal);
   font-size: 1.1rem;
   color: var(--color-terminal-text);
@@ -434,7 +435,8 @@ a {
 
 .projects_heading span,
 .contact_heading span,
-.cv_heading span {
+.cv_heading span,
+.info_heading span {
   color: var(--color-firstYellow);
 }
 
@@ -522,9 +524,10 @@ a {
   border-radius: 4px;
 }
 
-/* Descripción de proyecto (home y work) */
+/* Texto corrido dentro de ventanas: descripción de proyecto (home y work) y presentación (about) */
 .preview_text,
-.workcard_text {
+.workcard_text,
+.info_paragraph {
   margin: 0;
   font-family: var(--font-text-special);
   font-size: 0.9rem;
@@ -963,39 +966,24 @@ a {
   margin-bottom: 10rem;
 }
 
+/* Ventana "~/about": el aspecto lo da .pane--terminal. Fondo opaco porque el alien
+   (.info_img) queda detrás y, con el fondo semitransparente, se vería "fantasma" */
 .info_text {
   position: relative;
   z-index: 800;
+  background-color: var(--color-terminal-bg-solid);
 }
 
+/* Doble clase para ganarle al "gap" de .pane_body, que está más abajo en el archivo */
+.pane_body.info_body {
+  gap: 1rem;
+}
+
+/* Título de sección ("Kind Words" de testimonios) */
 .text_title {
   color: var(--color-firstYellow);
   text-align: center;
   font-size: 2.5rem;
-}
-
-.text_paragraphs {
-  font-family: var(--font-text-special);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.paragraph {
-  text-wrap: wrap;
-  width: fit-content;
-  max-width: 500px;
-}
-
-.paragraph--alien {
-  display: flex;
-  width: 100%;
-  justify-content: space-evenly;
-}
-
-.paragraph--alien p {
-  margin-top: 0;
-  margin-bottom: 0;
 }
 
 .info_img {
