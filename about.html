@@ -122,27 +122,27 @@
 
       <article class="about_skills">
 
-        <div class="skills card">
-          <h2 class="skills_title">Skills&&Tools</h2>
-          <div class="skills_icons">
-            <div class="icons_languages">
-              <img src="assets/about/skills-html.svg" alt="white HTML svg" class="language">
-              <img src="assets/about/skills-css.svg" alt="white CSS svg" class="language">
-              <img src="assets/about/skills-javascript.svg" alt="white JavaScript svg" class="language">
-              <img src="assets/about/skills-php.svg" alt="white PHP svg" class="language">
-              <img src="assets/about/skills-github.svg" alt="white GitHub svg" class="language">
-              <img src="assets/about/skills-sql.svg" alt="white SQL svg" class="language">
-              <img src="assets/about/skills-vscode.svg" alt="white VSCode svg" class="language">
-              <img src="assets/about/skills-python.svg" alt="white Python svg" class="language">
-              <img src="assets/about/skills-java.svg" alt="white Java svg" class="language">
-              <img src="assets/about/skills-photoshop.svg" alt="white Photoshop svg" class="language">
-            </div>
-
-            <img class="icons_spaceship" src="assets/about/skills-spaceship.png" alt="">
-
+        <!-- Ventana de terminal "~/skills": los grupos y sus chips se generan desde
+             data/skills.json (js/skills.js) -->
+        <div class="skills pane--terminal">
+          <div class="pane_bar" aria-hidden="true">
+            <span class="pane_title">~/skills</span>
           </div>
 
+          <div class="pane_body skills_body">
+            <h2 class="skills_heading"><span aria-hidden="true">&gt; </span>ls -R ~/skills</h2>
+
+            <div class="skills_groups"></div>
+          </div>
         </div>
+
+        <!-- Plantilla de un grupo de skills: el JS la clona una vez por grupo -->
+        <template id="skill-group-template">
+          <div class="skills_group">
+            <h3 class="skills_group-name"></h3>
+            <ul class="skills_list"></ul>
+          </div>
+        </template>
 
         <img class="skills_img" src="assets/about/purple-alienship.webp" alt="8 bit purple alien space-ship">
       </article>
