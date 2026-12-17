@@ -8,6 +8,8 @@ Portfolio personal de Dasigo Szkamarda con estética retro / pixel-art / espacia
 
 La rama `refactor` parte de `e943e2d`, el último commit antes del intento de convertir el sitio en SPA. Ese intento sigue en `origin/SPA` y no se usa como base.
 
+El `README.md` es bilingüe (español arriba, inglés abajo, con el mismo contenido) e incluye una guía de mantenimiento (JSON de proyectos y skills, CV). Si cambia algo de eso, hay que actualizar las dos mitades. La captura que muestra va en `assets/readme/preview.png`.
+
 ## Cómo ejecutarlo
 
 Los scripts son módulos ES (`<script type="module">`), así que el sitio **debe servirse por HTTP**: abrir el HTML con `file://` no funciona. Levantar el sitio con la extensión **Live Server** de VS Code.
