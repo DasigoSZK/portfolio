@@ -156,17 +156,36 @@
         </article>
       </div>
 
-      <!-- CV -->
-      <article class="contact_cv card">
-        <div class="cv_links">
-          <a class="cv_link" href="#drive">
-            <img src="./assets/contact/cv-download.svg" alt="minimalistic download icon" class="cv_svg">
-            EN-CV</a>
-          <a class="cv_link" href="#drive">
-            <img src="./assets/contact/cv-download.svg" alt="minimalistic download icon" class="cv_svg">
-            ES-CV</a>
+      <!-- CV: ventana de terminal "~/cv" con los PDFs y su vista previa.
+           Rutas fijas: para actualizar el CV basta con reemplazar el PDF (mismo nombre). -->
+      <article class="contact_cv pane--terminal">
+        <div class="pane_bar" aria-hidden="true">
+          <span class="pane_dot"></span><span class="pane_dot"></span><span class="pane_dot"></span>
+          <span class="pane_title">dasigo@portfolio: ~/cv</span>
         </div>
-        <img src="./assets/contact/dummy-cv.jpg" alt="Dasigo Szkamarda CV preview">
+        <div class="pane_body cv_body">
+          <h2 class="cv_heading"><span aria-hidden="true">&gt; </span>ls ~/cv</h2>
+
+          <!-- Temporal: los PDFs aún no existen. Cuando estén, reemplazar cada <span class="link_soon">
+               por <a class="cmd-btn" href="assets/cv/cv-en.pdf" download>./download</a> (o cv-es.pdf) -->
+          <ul class="cv_files">
+            <li class="cv_file">
+              <span class="cv_name">cv-en.pdf</span>
+              <span class="link_soon">(soon)</span>
+            </li>
+            <li class="cv_file">
+              <span class="cv_name">cv-es.pdf</span>
+              <span class="link_soon">(soon)</span>
+            </li>
+          </ul>
+
+          <!-- Temporal: cuando exista el PDF, reemplazar este <p> por la vista previa embebida:
+               <object class="cv_preview" data="assets/cv/cv-en.pdf" type="application/pdf">
+                 <p class="cv_placeholder">// preview not supported on this device: use ./download</p>
+               </object>
+               (el <p> interno es el respaldo para navegadores que no muestran PDFs, como muchos móviles) -->
+          <p class="cv_placeholder">// preview coming soon</p>
+        </div>
       </article>
 
 

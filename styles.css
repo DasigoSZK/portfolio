@@ -419,14 +419,16 @@ a {
   gap: 1.5rem;
 }
 
-/* Encabezado estilo comando: "> ls ~/projects" (mismo estilo que .pane_command del hero) */
-.projects_heading {
+/* Encabezado estilo comando: "> ls ~/projects" (home) y "> ls ~/cv" (contact) */
+.projects_heading,
+.cv_heading {
   font-family: var(--font-terminal);
   font-size: 1.1rem;
   color: var(--color-terminal-text);
 }
 
-.projects_heading span {
+.projects_heading span,
+.cv_heading span {
   color: var(--color-firstYellow);
 }
 
@@ -1230,31 +1232,48 @@ a {
 
 /* ---- Contact-CV ---- */
 
+/* Ventana "~/cv": el aspecto (fondo, borde, sombra) lo da .pane--terminal */
 .contact_cv {
   max-width: 800px;
   margin-left: auto;
   margin-right: auto;
 }
 
-.cv_links {
+/* Doble clase para ganarle al "gap" de .pane_body, que está más abajo en el archivo */
+.pane_body.cv_body {
+  gap: 1rem;
+}
+
+/* Listado de archivos: una fila por PDF (nombre a la izquierda, acción a la derecha) */
+.cv_files {
+  font-family: var(--font-terminal);
+  color: var(--color-terminal-text);
+}
+
+.cv_file {
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
   align-items: center;
-  margin-bottom: 1rem;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--color-input-border);
 }
 
-.cv_link {
+/* Texto secundario estilo comentario de código: "// preview coming soon" */
+.cv_placeholder {
+  margin: 0;
+  font-family: var(--font-terminal);
+  font-size: 0.9rem;
+  color: var(--text-gray);
+}
+
+/* Vista previa del PDF (<object>): proporción A4 y mismo borde que las imágenes de proyectos */
+.cv_preview {
   display: block;
-  margin-left: auto;
-  margin-right: auto;
-  margin-bottom: 1rem;
-  color: var(--color-firstYellow);
-
-}
-
-.cv_svg {
-  width: 50px;
-  margin-bottom: -10px;
+  width: 100%;
+  aspect-ratio: 210 / 297;
+  border: 1px solid var(--color-input-border);
+  border-radius: 4px;
 }
 
 .contact_send {
