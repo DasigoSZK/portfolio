@@ -154,9 +154,12 @@
         <img class="skills_img" src="assets/about/purple-alienship.webp" alt="8 bit purple alien space-ship">
       </article>
 
-      <!-- Slider de testimonios -->
-      <article class="testimonials">
-        <h2 class="text_title">Kind Words</h2>
+      <!-- Slider de testimonios: ventana de terminal "~/testimonials" (barra sin puntos) -->
+      <article class="testimonials pane--terminal">
+        <div class="pane_bar" aria-hidden="true">
+          <span class="pane_title">~/testimonials</span>
+        </div>
+        <h2 class="testimonials_heading"><span aria-hidden="true">&gt; </span>cat kind-words.txt</h2>
         <!-- Pista: contiene todos los slides en fila; el JS la desplaza -->
         <div class="slider_track">
           <!-- Cada testimonio: <figure> agrupa la cita (<blockquote>) con su autor (<figcaption>).

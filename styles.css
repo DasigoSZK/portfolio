@@ -415,12 +415,13 @@ a {
 }
 
 /* Encabezado estilo comando de las ventanas: "> ls ~/projects", "> ./contact", "> ls ~/cv",
-   "> cat about-me.txt" y "> ls -R ~/skills" */
+   "> cat about-me.txt", "> ls -R ~/skills" y "> cat kind-words.txt" */
 .projects_heading,
 .contact_heading,
 .cv_heading,
 .info_heading,
-.skills_heading {
+.skills_heading,
+.testimonials_heading {
   font-family: var(--font-terminal);
   font-size: 1.1rem;
   color: var(--color-terminal-text);
@@ -430,7 +431,8 @@ a {
 .contact_heading span,
 .cv_heading span,
 .info_heading span,
-.skills_heading span {
+.skills_heading span,
+.testimonials_heading span {
   color: var(--color-firstYellow);
 }
 
@@ -973,12 +975,6 @@ a {
   gap: 1rem;
 }
 
-/* Título de sección ("Kind Words" de testimonios) */
-.text_title {
-  color: var(--color-firstYellow);
-  text-align: center;
-  font-size: 2.5rem;
-}
 
 .info_img {
   position: absolute;
@@ -1096,23 +1092,22 @@ a {
 
 /* ---- About TESTIMONIALS ---- */
 
-/* Caja del slider: misma paleta y sombra que las ventanas de terminal, pero sin barra.
+/* Ventana "~/testimonials": el aspecto (fondo, borde, sombra, overflow) lo da .pane--terminal.
    Sin altura fija: la define el slide más alto, así el texto nunca se desborda.
-   Sin padding a los costados: si no, el slide anterior y el siguiente asomarían
-   por los bordes (overflow:hidden recorta en el borde, no en el contenido). */
+   Sin padding arriba (la barra va pegada al borde) ni a los costados: si no, el slide
+   anterior y el siguiente asomarían por los bordes (overflow:hidden recorta en el borde,
+   no en el contenido). El margen lateral lo lleva cada elemento interno. */
 .testimonials {
-  display: flex;
-  flex-direction: column;
   gap: 1.25rem;
   width: 100%;
   max-width: 800px;
   margin: 6rem auto 0;
-  padding: 1.5rem 0 1.25rem;
-  background-color: var(--color-terminal-bg);
-  border: 1px solid var(--color-input-border);
-  border-radius: 8px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
-  overflow: hidden;
+  padding: 0 0 1.25rem;
+}
+
+/* Mismo margen lateral que el padding de .pane_body de las otras ventanas */
+.testimonials_heading {
+  padding: 0 1.25rem;
 }
 
 /* Pista con todos los slides en fila: el JS la desplaza de a 100% (un slide) */
