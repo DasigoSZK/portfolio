@@ -52,4 +52,87 @@ export async function aboutSkills(root, template) {
   });
 
   $groups.appendChild($fragment);
+
+  // Con las skills ya en pantalla, arranca la nave que les dispara
+  shootingShip($root);
+}
+
+// Espera la cantidad de milisegundos indicada (para escribir el loop de la nave paso a paso)
+const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+// Nave decorativa: se mueve sola hasta quedar debajo de una skill al azar, le dispara un "|"
+// y la skill se ilumina. Repite sin fin, pero solo mientras la ventana está en pantalla.
+async function shootingShip($root) {
+  const $body = $root.querySelector(".skills_body");
+  const $arena = $root.querySelector(".skills_arena");
+  const $ship = $root.querySelector(".skills_ship");
+  const $skills = [...$root.querySelectorAll(".skills_list .tech")];
+  if (!$ship || $skills.length === 0) return;
+
+  // Si el usuario prefiere menos movimiento, la nave queda quieta (el CSS la centra)
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  // Pausa la animación cuando la ventana no se ve (no tiene sentido gastar CPU)
+  let isVisible = false;
+  new IntersectionObserver(([entry]) => {
+    isVisible = entry.isIntersecting;
+  }).observe($root);
+
+  let shipX = 0; // desplazamiento horizontal actual de la nave, en px
+
+  while (true) {
+    if (!isVisible) {
+      await wait(500);
+      continue;
+    }
+
+    // 1. Elige una skill al azar
+    const $target = $skills[Math.floor(Math.random() * $skills.length)];
+
+    // 2. Mueve la nave hasta quedar debajo de la skill (sin salirse de la ventana).
+    //    Las posiciones se miden en cada vuelta, así se adapta si cambia el tamaño de pantalla.
+    const arenaRect = $arena.getBoundingClientRect();
+    const targetRect = $target.getBoundingClientRect();
+    const shipWidth = $ship.offsetWidth;
+    const targetCenter = targetRect.left + targetRect.width / 2 - arenaRect.left;
+    const newX = Math.min(Math.max(targetCenter - shipWidth / 2, 0), arenaRect.width - shipWidth);
+
+    // Duración proporcional a la distancia: la nave viaja siempre a la misma velocidad
+    const moveTime = Math.max(250, Math.abs(newX - shipX) * 3);
+    $ship.style.transitionDuration = `${moveTime}ms`;
+    $ship.style.transform = `translateX(${newX}px)`;
+    shipX = newX;
+    await wait(moveTime);
+
+    // 3. Dispara: crea un "|" en la punta de la nave y lo anima hacia arriba hasta la skill
+    const bodyRect = $body.getBoundingClientRect();
+    const shipRect = $ship.getBoundingClientRect();
+    const startX = shipRect.left + shipRect.width / 2 - bodyRect.left;
+    const startY = shipRect.top - bodyRect.top;
+    const distance = startY - ($target.getBoundingClientRect().bottom - bodyRect.top);
+
+    const $shot = d.createElement("span");
+    $shot.className = "skills_shot";
+    $shot.textContent = "|";
+    $shot.style.left = `${startX}px`;
+    $shot.style.top = `${startY}px`;
+    $body.appendChild($shot);
+
+    await $shot.animate(
+      [
+        { transform: "translate(-50%, 0)" },
+        { transform: `translate(-50%, -${distance}px)` }
+      ],
+      { duration: distance * 1.5, easing: "linear" }
+    ).finished;
+    $shot.remove();
+
+    // 4. Impacto: la skill se ilumina un instante
+    $target.classList.add("is-hit");
+    await wait(300);
+    $target.classList.remove("is-hit");
+
+    // 5. Pausa antes del próximo disparo
+    await wait(1200);
+  }
 }

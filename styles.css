@@ -1012,8 +1012,10 @@ a {
   background-color: var(--color-terminal-bg-solid);
 }
 
-/* Doble clase para ganarle al "gap" de .pane_body, que está más abajo en el archivo */
+/* Doble clase para ganarle al "gap" de .pane_body, que está más abajo en el archivo.
+   "relative": los disparos se posicionan respecto de este cuerpo */
 .pane_body.skills_body {
+  position: relative;
   gap: 1rem;
 }
 
@@ -1031,6 +1033,51 @@ a {
   font-size: 0.85rem;
   font-weight: normal;
   color: var(--text-gray);
+}
+
+/* Chips de skills: el cambio de color al recibir un disparo es suave */
+.skills_list .tech {
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+/* Skill impactada (la clase la pone js/skills.js durante 300ms) */
+.skills_list .tech.is-hit {
+  color: var(--color-firstYellow);
+  border-color: var(--color-firstYellow);
+}
+
+/* Franja inferior por donde se mueve la nave (deja espacio para que el disparo "viaje") */
+.skills_arena {
+  margin-top: 1.5rem;
+}
+
+/* Nave de texto: el JS la desplaza con transform; la duración de la transición también la pone el JS */
+.skills_ship {
+  width: max-content;
+  margin: 0;
+  font-family: var(--font-terminal);
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--color-firstYellow);
+  transition-property: transform;
+  transition-timing-function: ease-in-out;
+}
+
+/* Disparo "|": lo crea y lo anima js/skills.js, y se elimina al llegar a la skill */
+.skills_shot {
+  position: absolute;
+  font-family: var(--font-terminal);
+  line-height: 1;
+  color: var(--color-firstYellow);
+  pointer-events: none;
+}
+
+/* Sin animación (el JS no la arranca), la nave queda quieta y centrada */
+@media (prefers-reduced-motion: reduce) {
+  .skills_ship {
+    margin-left: auto;
+    margin-right: auto;
+  }
 }
 
 /* Distancia fija (no %) para que no dependa de la altura de la ventana */
