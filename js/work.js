@@ -1,9 +1,11 @@
 import hamburgerMenu from "./burger_menu.js";
-import { btnSound } from "./btn_sound.js";
+import { currentYear } from "./footer_year.js";
+import { workProjects } from "./work_projects.js";
 
 const d = document;
 
 d.addEventListener("DOMContentLoaded", (e) => {
   hamburgerMenu(".panel-btn", ".panel", ".menu");
-  btnSound(".hero-btn");
+  currentYear(".footer_year");
+  workProjects(".work", "#workcard-template");
 })

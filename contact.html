@@ -5,11 +5,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="assets/header/logoblack-512px.png">
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/hamburgers/1.2.1/hamburgers.css" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto:wght@400;700&family=VT323&display=swap"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Roboto:wght@400;700&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <title>Web Developer Portfolio | Dasigo Szkamarda</title>
@@ -22,25 +21,25 @@
 
     <div class="nav_bar">
 
-      <a href="#home"><img width="65px" src="assets/header/logoblack-512px.png" alt="coffee cup logo"></a>
-      <button class="panel-btn hamburger hamburger--minus" type="button">
-        <span class="hamburger-box">
-          <span class="hamburger-inner"></span>
-        </span>
+      <a href="index.html"><img width="65px" src="assets/header/logoblack-512px.png" alt="coffee cup logo"></a>
+      <button class="panel-btn burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-panel">
+        <span class="burger_bar"></span>
+        <span class="burger_bar"></span>
+        <span class="burger_bar"></span>
       </button>
       <div class="menu-desktop">
 
-        <a class="menu-desktop_link" href="#contact">
+        <a class="menu-desktop_link" href="contact.html" aria-current="page">
           <p>CONTACT</p>
           <img width="45px" src="./assets/header/icon-mail.png" alt="message icon">
         </a>
 
-        <a class="menu-desktop_link" href="#about">
+        <a class="menu-desktop_link" href="about.html">
           <p>ABOUT</p>
           <img width="55px" src="./assets/header/icon-person.png" alt="person/human icon">
         </a>
 
-        <a class="menu-desktop_link" href="#work">
+        <a class="menu-desktop_link" href="work.html">
           <p>WORK</p>
           <img width="55px" src="./assets/header/icon-work.png" alt="portfolio/work icon">
         </a>
@@ -50,11 +49,11 @@
 
     </div>
 
-    <nav class="panel">
+    <nav class="panel" id="nav-panel">
       <div class="menu">
-        <a href="#contact"><img width="45px" src="./assets/header/icon-mail.png" alt="message icon">Contact</a>
-        <a href="#about"><img width="55px" src="./assets/header/icon-person.png" alt="person/human icon">About</a>
-        <a href="#work"><img width="55px" src="./assets/header/icon-work.png" alt="portfolio/work icon">Work</a>
+        <a href="contact.html" aria-current="page">Contact<img width="45px" src="./assets/header/icon-mail.png" alt="message icon"></a>
+        <a href="about.html">About<img width="55px" src="./assets/header/icon-person.png" alt="person/human icon"></a>
+        <a href="work.html">Work<img width="55px" src="./assets/header/icon-work.png" alt="portfolio/work icon"></a>
         <hr>
       </div>
     </nav>
@@ -69,19 +68,15 @@
     <div class="hero hero--short">
 
       <div class="hero_content">
-        <img class="none" src="./assets/hero/dasigoanime.png" alt="anime style photo of Dasigo Szkamarda developer">
-
-        <div class="pane">
-          <div class="pane_text">
-            <h3>Hi, my name is</h3>
-            <h1>Dasigo Szkamarda</h1>
-            <h3>Software Developer</h3>
+        <div class="pane pane--terminal">
+          <div class="pane_bar" aria-hidden="true">
+            <span class="pane_dot"></span><span class="pane_dot"></span><span class="pane_dot"></span>
+            <span class="pane_title">dasigo@portfolio: ~/contact</span>
           </div>
-          <div class="pane_buttons">
-            <button>Get in Touch</button>
-            <button>Work</button>
+          <div class="pane_body">
+            <p class="pane_command"><span aria-hidden="true">&gt; </span>cd ~/contact<span class="pane_cursor" aria-hidden="true"></span></p>
+            <h1 class="pane_subtitle">Let's build something together</h1>
           </div>
-
         </div>
       </div>
 
@@ -94,80 +89,102 @@
       <!-- ContactForm -->
       <div class="relative_antenna">
         <img src="./assets/contact/antenna.png" alt="cartoon antenna" class="contact_antenna">
-        <article class="home_contact home_contact--contact">
-          <h3 class="contact_title contact_title--contact">Contact</h3>
+        <!-- Ventana de terminal "~/contact" (barra sin puntos: solo el hero los lleva) -->
+        <article class="pane--terminal home_contact home_contact--contact">
+          <div class="pane_bar" aria-hidden="true">
+            <span class="pane_title">~/contact</span>
+          </div>
 
-          <form class="contact_form">
+          <div class="pane_body contact_body">
+            <h2 class="contact_heading"><span aria-hidden="true">&gt; </span>./contact</h2>
 
+            <form class="contact_form" id="contact-form" novalidate>
 
-            <div class="form_background relative">
+              <!-- Configuración de formsubmit.co (campos ocultos) -->
+              <input type="hidden" name="_subject" value="New message from your portfolio">
+              <input type="hidden" name="_template" value="table">
+              <!-- Honeypot anti-spam: invisible para personas; si un bot lo completa, formsubmit descarta el envío -->
+              <input type="text" name="_honey" class="none" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-              <!-- Name -->
-              <div class="form_input">
-                <label for="name">Name*:</label>
-                <input pattern="^[A-Za-zÑñÁáÉéÍíÓóÚúÜü\s]+$" name="name"
-                  title="'Name' only accepts letters and blank spaces" placeholder="&nbsp;David Miller" required
-                  type="text">
+              <div class="form_background">
+
+                <!-- Name -->
+                <div class="form_input">
+                  <label for="name">Name*:</label>
+                  <input id="name" name="name" type="text" pattern="[A-Za-zÀ-ÿ]+([ '\-][A-Za-zÀ-ÿ]+)*" maxlength="50"
+                    placeholder="David Miller" autocomplete="name" required>
+                </div>
+
+                <!-- Phone -->
+                <div class="form_input">
+                  <label for="phone"> Phone*:</label>
+                  <input id="phone" name="phone" type="tel" pattern="\+?[0-9 \-]{7,20}"
+                    placeholder="+54 362 4256356" autocomplete="tel" required>
+                </div>
+
+                <!-- Email -->
+                <div class="form_input">
+                  <label for="email"> Email*:</label>
+                  <input id="email" name="email" type="email" pattern="[^@\s]+@[^@\s]+\.[^@\s]{2,}"
+                    placeholder="DavidMiller@gmail.com" autocomplete="email" required>
+                </div>
+
+                <!-- Message -->
+                <div class="form_textarea">
+                  <label for="message"> Message*:</label>
+                  <textarea id="message" name="message" minlength="10" maxlength="1000"
+                    placeholder="Hi, I'm reaching out to you to..." required></textarea>
+                </div>
+
+              </div>
+            </form>
+
+            <!-- Contact Submit -->
+            <div class="contact_send">
+
+              <div class="contact_loader none">
+                <img src="assets/contact/loader.svg" alt="Enviando...">
               </div>
 
-
-              <!-- Phone -->
-              <div class="form_input">
-                <label for="phone"> Phone*:</label>
-                <input pattern="^[0-9\s]{1,15}$" name="phone" title="'Phone' only accepts numbers and blank spaces"
-                  placeholder="&nbsp;3624 256356" required type="tel">
+              <div class="contact_response none">
               </div>
 
-
-              <!-- Email -->
-              <div class="form_input">
-                <label for="email"> Email*:</label>
-                <input pattern="^[a-z0-9]+[\.a-z0-9]*@[a-z0-9-]+(\.[a-z0-9-]+)*(\.[a-z]{2,15})$" name="email"
-                  title="Please use a valid email address" placeholder="&nbsp;DavidMiller@gmail.com" required
-                  type="email">
-              </div>
-
-
-              <!-- Message -->
-              <div class="form_textarea">
-                <label for="message"> Message*:</label>
-                <textarea required name="message" title="'Message' is required"
-                  placeholder="&nbsp;Hi, I'm reaching out to you to..." required></textarea>
-              </div>
-
+              <input class="form_submit" type="submit" value="./send" form="contact-form">
 
             </div>
-
-          </form>
-
-          <!-- Contact Submit -->
-          <div class="contact_send">
-
-
-            <div class="contact_loader none">
-              <img src="assets/contact/loader.svg" alt="Enviando...">
-            </div>
-
-            <div class="contact_response none">
-            </div>
-
-            <input class="form_submit button" type="submit" value="Send">
-
           </div>
         </article>
       </div>
 
-      <!-- CV -->
-      <article class="contact_cv card">
-        <div class="cv_links">
-          <a class="cv_link" href="#drive">
-            <img src="./assets/contact/cv-download.svg" alt="minimalistic download icon" class="cv_svg">
-            EN-CV</a>
-          <a class="cv_link" href="#drive">
-            <img src="./assets/contact/cv-download.svg" alt="minimalistic download icon" class="cv_svg">
-            ES-CV</a>
+      <!-- CV: ventana de terminal "~/cv" con los PDFs y su vista previa.
+           Rutas fijas: para actualizar el CV basta con reemplazar el PDF (mismo nombre). -->
+      <article class="contact_cv pane--terminal">
+        <div class="pane_bar" aria-hidden="true">
+          <span class="pane_title">~/cv</span>
         </div>
-        <img src="./assets/contact/dummy-cv.jpg" alt="Dasigo Szkamarda CV preview">
+        <div class="pane_body cv_body">
+          <h2 class="cv_heading"><span aria-hidden="true">&gt; </span>ls ~/cv</h2>
+
+          <!-- Temporal: los PDFs aún no existen. Cuando estén, reemplazar cada <span class="link_soon">
+               por <a class="cmd-btn" href="assets/cv/cv-en.pdf" download>./download</a> (o cv-es.pdf) -->
+          <ul class="cv_files">
+            <li class="cv_file">
+              <span class="cv_name">cv-en.pdf</span>
+              <span class="link_soon">(soon)</span>
+            </li>
+            <li class="cv_file">
+              <span class="cv_name">cv-es.pdf</span>
+              <span class="link_soon">(soon)</span>
+            </li>
+          </ul>
+
+          <!-- Temporal: cuando exista el PDF, reemplazar este <p> por la vista previa embebida:
+               <object class="cv_preview" data="assets/cv/cv-en.pdf" type="application/pdf">
+                 <p class="cv_placeholder">// preview not supported on this device: use ./download</p>
+               </object>
+               (el <p> interno es el respaldo para navegadores que no muestran PDFs, como muchos móviles) -->
+          <p class="cv_placeholder">// preview coming soon</p>
+        </div>
       </article>
 
 
@@ -182,39 +199,32 @@
       <!-- Social Media -->
       <article class="footer_links">
 
-        <h3 class="links_title">-Social Media</h3>
+        <h2 class="links_title"><span aria-hidden="true">&gt; </span>social</h2>
         <div class="link">
-          <img class="links_logo" src="assets/footer/footer-githublogo.svg" alt="GitHub svg logo">
-          <a href="#">GitHub</a>
-        </div>
-
-        <div class="link">
-          <img class="links_logo" src="assets/footer/footer-linkedinlogo.svg" alt="LinkedIn svg logo">
-          <a href="#">LinkedIn</a>
-        </div>
-
-        <div class="link">
-          <img class="links_logo" src="assets/footer/footer-instagramlogo.svg" alt="Instagram svg logo">
-          <a href="#">Instagram</a>
+          <img class="links_logo" src="assets/footer/footer-githublogo.svg" alt="">
+          <a href="https://github.com/DasigoSZK" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
 
       </article>
 
-      <!-- Coffe Cup Logo -->
-      <img class="footer_logo none" src="assets/header/logoblack-512px.png" alt="8-bit coffee cup logo">
+      <!-- Logo de la taza (decorativo: el del header ya lleva al inicio) -->
+      <img class="footer_logo none" src="assets/header/logoblack-512px.png" alt="">
 
       <!-- Download CV -->
       <article class="footer_links">
 
-        <h3 class="links_title">-Download CV</h3>
+        <h2 class="links_title"><span aria-hidden="true">&gt; </span>cv</h2>
+        <!-- Temporal: los PDFs aún no existen. Cuando estén, reemplazar cada <span>
+             por <a href="assets/cv/cv-en.pdf" download>EN-CV</a> (y cv-es.pdf para ES-CV).
+             Rutas fijas: después, para actualizar el CV basta con reemplazar el PDF (mismo nombre). -->
         <div class="link">
-          <img class="links_logo" src="assets/footer/footer-pdflogo.svg" alt="Pdf svg logo">
-          <a href="#">EN-CV</a>
+          <img class="links_logo" src="assets/footer/footer-pdflogo.svg" alt="">
+          <span class="link_soon">EN-CV (soon)</span>
         </div>
 
         <div class="link">
-          <img class="links_logo" src="assets/footer/footer-pdflogo.svg" alt="Pdf svg logo">
-          <a href="#">ES-CV</a>
+          <img class="links_logo" src="assets/footer/footer-pdflogo.svg" alt="">
+          <span class="link_soon">ES-CV (soon)</span>
         </div>
 
       </article>
@@ -222,7 +232,7 @@
 
     <hr class="footer_hr">
 
-    <h6 class="footer_copyright">Copyright 2023 - Dasigo Szkamarda</h6>
+    <p class="footer_copyright">© <span class="footer_year">2026</span> Dasigo Szkamarda</p>
 
   </footer>
 

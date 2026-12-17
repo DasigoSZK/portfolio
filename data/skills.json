@@ -1,0 +1,14 @@
+[
+  {
+    "group": "focus",
+    "items": ["JavaScript", "Node.js", "Express"]
+  },
+  {
+    "group": "also",
+    "items": ["HTML", "CSS", "Java", "PHP", "SQL", "Git"]
+  },
+  {
+    "group": "learning",
+    "items": ["Next.js", "Laravel"]
+  }
+]
